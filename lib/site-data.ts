@@ -1,10 +1,9 @@
-import { CHECKOUT_CATALOG } from "@/lib/checkout";
+import { BELT_PRICE, BELT_PRODUCT_ID } from "@/lib/shopify-checkout";
 
 export const product = {
-  id: "princessbloom-ceinture",
+  id: BELT_PRODUCT_ID,
   name: "Princess Bloom — Ceinture Menstruelle Chauffante pour les règles douloureuses",
-  price: CHECKOUT_CATALOG["princessbloom-ceinture"].price / 100,
-  oldPrice: CHECKOUT_CATALOG["princessbloom-ceinture"].oldPrice / 100,
+  price: BELT_PRICE,
   description:
     "Une Ceinture Menstruelle Chauffante pour les règles douloureuses pensée pour vous accompagner dans votre quotidien avec douceur, chaleur ciblée et confort discret.",
   features: [

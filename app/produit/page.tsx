@@ -5,6 +5,7 @@ import "./carousel.css";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleHelp, Feather, Flower2, LockKeyhole, ShoppingBag, Sparkles, Star, Truck, UserRound, Waves } from "lucide-react";
 import { useStore } from "@/components/store-provider";
+import { getShopifyCheckoutUrl, MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
 import { product } from "@/lib/site-data";
 import { PaymentLogos } from "@/components/payment-logos";
 
@@ -20,7 +21,8 @@ function ProductVisual({ view = 0, className = "" }: { view?: number; className?
 }
 
 export default function ProductPage() {
-  const { addToCart } = useStore();
+  const { addToCart, cart, checkoutPending, startCheckout } = useStore();
+  const canAdd = (cart.find(item => item.id === product.id)?.quantity ?? 0) < MAX_CART_QUANTITY;
   const [activeImage, setActiveImage] = useState(0);
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
   const price = product.price;
@@ -52,15 +54,16 @@ export default function ProductPage() {
         <section className="pb-details" aria-label="Choisir votre ceinture">
           <div className="pb-reviews"><Link href="/avis" className="pb-rating"><span>{Array.from({ length: 5 }, (_, i) => <Star key={i} />)}</span><span><b>4,9/5</b> (1 327 avis vérifiés)</span></Link><span className="pb-community"><UserRound /><b>+2 500 femmes soulagées</b></span></div>
           <h1>Ceinture Menstruelle Chauffante pour les règles douloureuses<br className="pb-title-break" /> Princess Bloom</h1>
-          <div className="pb-price"><strong>{price.toFixed(2).replace(".", ",")} €</strong><del>{product.oldPrice.toFixed(2).replace(".", ",")} €</del><span>-{Math.round((1 - price / product.oldPrice) * 100)} %</span></div>
+          <div className="pb-price"><strong>{price.toFixed(2).replace(".", ",")} €</strong></div>
           <ul className="pb-features">{["Soulage efficacement les douleurs de règles", "Chaleur douce et réglable (5 niveaux)", "Massage relaxant (4 modes de vibration)", "Confortable, légère et discrète"].map(text => <li key={text}><Check />{text}</li>)}</ul>
-          <button className="pb-add" onClick={handleAddToCart}><ShoppingBag />Ajouter au panier<ArrowRight /></button>
+          <button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}><ShoppingBag />Ajouter au panier<ArrowRight /></button>
+          <div className="mt-2"><button type="button" className="pb-add" disabled={checkoutPending} onClick={() => startCheckout(getShopifyCheckoutUrl([{ id: product.id, quantity: 1 }]))}>Acheter maintenant<ArrowRight /></button></div>
           <div className="pb-payment"><strong><LockKeyhole /> Paiement sécurisé</strong><PaymentLogos /></div>
           <section className="pb-questions"><h2><Sparkles />Une question sur cette ceinture ?</h2><div className="pb-question-grid">{questions.map(({question, answer}, i) => <div key={question}><button aria-expanded={openQuestion === i} aria-controls={`answer-${i}`} onClick={() => setOpenQuestion(openQuestion === i ? null : i)}><CircleHelp />{question}</button>{openQuestion === i && <p id={`answer-${i}`}>{answer}</p>}</div>)}</div></section>
-          <Link className="pb-shipping" href="/livraison"><Truck /><span><strong>Livraison en 5 à 10 jours ouvrés · Livraison offerte</strong><small>Préparée et expédiée sous 48 h, avec un suivi de commande.</small></span></Link>
+          <Link className="pb-shipping" href="/livraison"><Truck /><span><strong>Livraison en 5 à 10 jours ouvrés</strong><small>Préparée et expédiée sous 48 h, avec un suivi de commande.</small></span></Link>
         </section>
       </div>
-      <div className="pb-sticky-cart"><div className="pb-sticky-summary"><ProductVisual /><span><strong>Ceinture Menstruelle Chauffante pour les règles douloureuses</strong><b>{price.toFixed(2).replace(".", ",")} €</b></span></div><button className="pb-add" onClick={handleAddToCart}>Ajouter au panier<ArrowRight /></button></div>
+      <div className="pb-sticky-cart"><div className="pb-sticky-summary"><ProductVisual /><span><strong>Ceinture Menstruelle Chauffante pour les règles douloureuses</strong><b>{price.toFixed(2).replace(".", ",")} €</b></span></div><button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}>Ajouter au panier<ArrowRight /></button></div>
     </main>
   );
 }

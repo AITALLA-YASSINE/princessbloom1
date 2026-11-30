@@ -5,8 +5,11 @@ import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useStore } from "@/components/store-provider";
 
+import { getShopifyCheckoutUrl, MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
+
 export default function CartPage() {
-  const { cart, subtotal, shipping, total, discount, updateQuantity, removeFromCart, setPromoCode, promoCode } = useStore();
+  const { cart, subtotal, checkoutPending, startCheckout, updateQuantity, removeFromCart, setPromoCode, promoCode } = useStore();
+  const checkoutUrl = getShopifyCheckoutUrl(cart, promoCode);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -46,7 +49,7 @@ export default function CartPage() {
                       <Minus className="h-4 w-4 text-[#493238]" />
                     </button>
                     <span className="min-w-5 text-center text-sm font-medium text-[#493238]">{item.quantity}</span>
-                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)} aria-label="Augmenter">
+                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)} aria-label="Augmenter" disabled={item.quantity >= MAX_CART_QUANTITY}>
                       <Plus className="h-4 w-4 text-[#493238]" />
                     </button>
                   </div>
@@ -62,28 +65,30 @@ export default function CartPage() {
             <h2 className="text-xl font-semibold text-[#493238]">Récapitulatif</h2>
             <div className="mt-5 space-y-3 text-sm text-[#493238]/75">
               <div className="flex justify-between"><span>Sous-total</span><span>{subtotal.toFixed(2)} €</span></div>
-              <div className="flex justify-between"><span>Livraison</span><span>{shipping.toFixed(2)} €</span></div>
-              <div className="flex justify-between"><span>Remise</span><span>-{discount.toFixed(2)} €</span></div>
+              <div className="flex justify-between"><span>Livraison</span><span>Calculée au paiement</span></div>
+              <div className="flex justify-between"><span>Remise</span><span>Validée au paiement</span></div>
             </div>
 
             <div className="mt-5 rounded-[1.25rem] bg-white p-3">
-              <label className="text-xs uppercase tracking-[0.12em] text-[#493238]/60">Code promo</label>
+              <label htmlFor="cart-promo" className="text-xs uppercase tracking-[0.12em] text-[#493238]/60">Code promo</label>
               <input
+                id="cart-promo"
                 value={promoCode}
                 onChange={(event) => setPromoCode(event.target.value)}
-                placeholder="PRINCESSBLOOM10"
+                placeholder="Votre code"
                 className="mt-2 w-full rounded-full border border-[#493238]/10 px-4 py-2 text-sm outline-none focus:border-[#b77b8c]"
               />
             </div>
 
             <div className="mt-5 border-t border-[#493238]/10 pt-4 text-lg font-semibold text-[#493238] flex justify-between">
               <span>Total</span>
-              <span>{total.toFixed(2)} €</span>
+              <span>Calculé au paiement</span>
             </div>
 
-            <Link href="/paiement" className="mt-6 inline-flex w-full justify-center rounded-full bg-[#b77b8c] px-6 py-3 text-sm font-medium text-white">
+            <button type="button" disabled={!checkoutUrl || checkoutPending} onClick={() => startCheckout(checkoutUrl)} className="mt-6 inline-flex w-full justify-center rounded-full bg-[#b77b8c] px-6 py-3 text-sm font-medium text-white">
               Passer au paiement
-            </Link>
+            </button>
+            {!checkoutUrl && <p className="mt-2 text-sm">Retirez les articles indisponibles pour continuer.</p>}
           </aside>
         </div>
       )}

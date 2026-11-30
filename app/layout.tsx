@@ -39,9 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="site-promo overflow-hidden bg-[#493238] text-white">
             <div className="py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.22em]">
               <div className="promo-track">
-                <span>CODE PRINCESSBLOOM5 • -5% sur votre commande •</span>
-                <span>CODE PRINCESSBLOOM5 • -5% sur votre commande •</span>
-                <span>CODE PRINCESSBLOOM5 • -5% sur votre commande •</span>
+                <span>PAIEMENT SÉCURISÉ AVEC SHOPIFY •</span>
+                <span>PAIEMENT SÉCURISÉ AVEC SHOPIFY •</span>
+                <span>PAIEMENT SÉCURISÉ AVEC SHOPIFY •</span>
               </div>
             </div>
           </div>

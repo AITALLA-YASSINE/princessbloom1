@@ -8,7 +8,8 @@ import { Armchair, ArrowDown, ArrowLeft, ArrowRight, BatteryCharging, Briefcase,
 import { useStore } from "@/components/store-provider";
 import { PaymentLogos } from "@/components/payment-logos";
 import { product } from "@/lib/site-data";
-import { CHECKOUT_CATALOG, getCheckoutTotals } from "@/lib/checkout";
+import { CHECKOUT_CATALOG } from "@/lib/checkout";
+import { getShopifyCheckoutUrl, MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
 import "./home-premium.css";
 
 // The project CSS loader processes modules as global CSS. Unique names keep
@@ -112,8 +113,6 @@ const s = {
 
 const catalogProduct = CHECKOUT_CATALOG[product.id as keyof typeof CHECKOUT_CATALOG];
 const money = (value: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value);
-const promo = getCheckoutTotals([{ id: product.id, quantity: 1 }], "PRINCESSBLOOM5");
-const showPromo = promo.discount === Math.round(promo.subtotal * .05);
 const navigation = [["/", "Accueil"], ["/produit", "La ceinture"], ["/comment-ca-marche", "Comment ça fonctionne"], ["/histoire", "Notre histoire"], ["/avis", "Avis clients"], ["/faq", "FAQ"], ["/contact", "Contact"]];
 const gallery = [
   { src: "/photos/product-hero-square.webp", alt: "Ceinture Princess Bloom rose sur satin, écran à gauche et logo sur le devant" },
@@ -135,7 +134,7 @@ const faq = [
   ["La ceinture est-elle ajustable ?", "Oui, sa sangle est ajustable. Les limites exactes de tour de taille ne sont pas précisées dans les informations disponibles : contactez-nous avant de commander si vous souhaitez les vérifier."],
   ["Peut-on l’utiliser sous les vêtements ?", "Elle peut se porter sous des vêtements amples, à condition de ne pas comprimer le boîtier ni la sangle et de respecter les consignes du fabricant."],
   ["Comment entretenir la ceinture ?", "Éteignez et débranchez la ceinture avant de passer un chiffon légèrement humide. Ne plongez pas l’appareil dans l’eau. Consultez la notice avant tout autre nettoyage."],
-  ["Quels sont les délais de livraison ?", "Le parcours d’achat affiche actuellement une livraison offerte, estimée à 5 à 10 jours ouvrés. Vérifiez les conditions et la destination lors de votre commande."],
+  ["Quels sont les délais de livraison ?", "Le délai de livraison est estimé à 5 à 10 jours ouvrés. Les options et les frais dépendent de votre destination et s’affichent au paiement."],
   ["Comment suivre ma commande ?", "Rendez-vous sur la page Suivi de commande avec les informations de votre commande. Contactez le service client si nécessaire."],
   ["Comment effectuer un retour ?", "Consultez la page Retours pour les conditions applicables, puis contactez le service client avant le renvoi. Les modalités de retour et de remboursement y sont détaillées."],
   ["Quels sont les moyens de paiement ?", "Le paiement par carte et Klarna sont configurés dans la boutique. Les moyens effectivement disponibles s’affichent lors du paiement selon votre éligibilité et votre appareil."],
@@ -203,16 +202,16 @@ function ComparisonTable() {
 
 export function ReferenceHome() {
   const pathname = usePathname();
-  const { itemCount, addToCart, cart, openCartDrawer } = useStore();
+  const { itemCount, addToCart, cart, openCartDrawer, checkoutPending, startCheckout } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const zoomRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const existingQuantity = cart.find(item => item.id === product.id)?.quantity ?? 0;
-  const availableQuantity = Math.max(0, 20 - existingQuantity);
+  const availableQuantity = Math.max(0, MAX_CART_QUANTITY - existingQuantity);
   const chosenQuantity = Math.min(quantity, availableQuantity);
-  const price = catalogProduct.price / 100;
+  const price = product.price;
   const closeMenu = () => { setMenuOpen(false); menuRef.current?.focus(); };
   function addProduct() {
     if (chosenQuantity) addToCart({ id: product.id, name: catalogProduct.name, price, quantity: chosenQuantity, image: gallery[0].src });
@@ -221,7 +220,7 @@ export function ReferenceHome() {
   return <main className={s.home} data-home-reference={pathname === "/" ? "active" : undefined}>
     <a href="#accueil-contenu" className={s.skipLink}>Aller au contenu</a>
     <div className={s.heroWorld}>
-      {showPromo && <div className={s.promo}><div className="pbh-marqueeTrack pbh-promoTrack">{[0, 1].map(copy => <div className="pbh-marqueeGroup pbh-promoGroup" key={copy} aria-hidden={copy === 1 ? true : undefined}>{[0, 1, 2].map(item => <span className="pbh-promoItem" key={item} aria-hidden={item > 0 ? true : undefined}>CODE <strong>PRINCESSBLOOM5</strong><span> · </span>−5 % sur votre commande<Heart size={12} aria-hidden="true" /></span>)}</div>)}</div></div>}
+      <div className={s.promo}><div className="pbh-marqueeTrack pbh-promoTrack">{[0, 1].map(copy => <div className="pbh-marqueeGroup pbh-promoGroup" key={copy} aria-hidden={copy === 1 ? true : undefined}>{[0, 1, 2].map(item => <span className="pbh-promoItem" key={item} aria-hidden={item > 0 ? true : undefined}>Paiement sécurisé avec <strong>Shopify</strong><Heart size={12} aria-hidden="true" /></span>)}</div>)}</div></div>
       <header className={s.header} onKeyDown={event => { if (event.key === "Escape") closeMenu(); }}>
         <div className={s.headerInner}>
           <button ref={menuRef} type="button" className={s.menuButton} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="home-navigation">{menuOpen ? <X /> : <Menu />}</button>
@@ -244,7 +243,7 @@ export function ReferenceHome() {
       </div>
     </div>
 
-    <section className={s.reassurance} aria-label="Les engagements Princess Bloom"><div className="pbh-marqueeTrack pbh-reassuranceTrack">{[0, 1].map(copy => <div className="pbh-marqueeGroup pbh-reassuranceGroup" key={copy} aria-hidden={copy === 1 ? true : undefined} inert={copy === 1 ? true : undefined}><span><LockKeyhole />Paiement sécurisé</span><span><Truck />Livraison offerte à la commande</span><Link href="/suivi"><MoveHorizontal />Suivi de commande</Link><Link href="/retours"><RotateCcw />Conditions de retour</Link><Link href="/contact"><MessageCircle />À votre écoute</Link></div>)}</div></section>
+    <section className={s.reassurance} aria-label="Les engagements Princess Bloom"><div className="pbh-marqueeTrack pbh-reassuranceTrack">{[0, 1].map(copy => <div className="pbh-marqueeGroup pbh-reassuranceGroup" key={copy} aria-hidden={copy === 1 ? true : undefined} inert={copy === 1 ? true : undefined}><span><LockKeyhole />Paiement sécurisé</span><span><Truck />Livraison calculée au paiement</span><Link href="/suivi"><MoveHorizontal />Suivi de commande</Link><Link href="/retours"><RotateCcw />Conditions de retour</Link><Link href="/contact"><MessageCircle />À votre écoute</Link></div>)}</div></section>
 
     <section className={`${s.section} ${s.education}`} id="comprendre" aria-labelledby="education-title">
       <div className={s.sectionHeading}><span className={s.eyebrow}>Se comprendre. Prendre soin de soi.</span><h2 id="education-title">Vos règles ne devraient pas décider<br className={s.desktopBreak} /> du rythme de vos <em>journées.</em></h2><p>Comprendre son corps, c’est aussi apprendre à mieux prendre soin de soi.</p></div>
@@ -262,7 +261,7 @@ export function ReferenceHome() {
         <div className={s.galleryControls}><button type="button" aria-label="Photo précédente" onClick={() => setActivePhoto(i => (i - 1 + gallery.length) % gallery.length)}><ArrowLeft size={18} /></button><div className={s.thumbnails}>{gallery.map((photo, i) => <button key={photo.src} type="button" aria-label={`Afficher : ${photo.alt}`} aria-pressed={i === activePhoto} onClick={() => setActivePhoto(i)}><Image src={photo.src} alt="" width={90} height={90} sizes="70px" /></button>)}</div><button type="button" aria-label="Photo suivante" onClick={() => setActivePhoto(i => (i + 1) % gallery.length)}><ArrowRight size={18} /></button></div>
         <p className={s.photoCaption} aria-live="polite">{activePhoto + 1} / {gallery.length} · {gallery[activePhoto].alt}</p>
       </div>
-      <div className={s.productDetails}><span className={s.eyebrow}>Votre confort, tout simplement</span><h2 id="rituel-title">Votre nouveau rituel<br />de <em>douceur.</em></h2><h3>{catalogProduct.name}</h3><p className={s.productDescription}>{product.description}</p><div className={s.priceLine}><strong>{money(price)}</strong><span>Coloris rose</span></div><ul className={s.checkList}>{product.features.map(feature => <li key={feature}><Check size={16} />{feature}</li>)}</ul><div className={s.buyRow}><div className={s.quantity}><button type="button" onClick={() => setQuantity(Math.max(1, chosenQuantity - 1))} disabled={quantity <= 1} aria-label="Diminuer la quantité"><Minus size={16} /></button><output aria-label="Quantité">{chosenQuantity || 0}</output><button type="button" onClick={() => setQuantity(Math.min(availableQuantity, chosenQuantity + 1))} disabled={quantity >= availableQuantity} aria-label="Augmenter la quantité"><Plus size={16} /></button></div><button type="button" className={s.primary} onClick={addProduct} disabled={!chosenQuantity}><ShoppingBag size={19} />{chosenQuantity ? "Ajouter au panier" : "Quantité maximale au panier"}<ArrowRight size={18} /></button></div><p className={s.shippingInfo}><Truck size={18} />Livraison offerte · estimation de 5 à 10 jours ouvrés</p><p className={s.secureInfo}><LockKeyhole size={14} />Paiement sécurisé par la boutique</p><div className="pbh-paymentTrustpilot"><TrustpilotSummary /></div><Link href="/produit" className={s.textLink}>Tous les détails du produit <ArrowRight size={16} /></Link></div>
+      <div className={s.productDetails}><span className={s.eyebrow}>Votre confort, tout simplement</span><h2 id="rituel-title">Votre nouveau rituel<br />de <em>douceur.</em></h2><h3>{catalogProduct.name}</h3><p className={s.productDescription}>{product.description}</p><div className={s.priceLine}><strong>{money(price)}</strong><span>Coloris rose</span></div><ul className={s.checkList}>{product.features.map(feature => <li key={feature}><Check size={16} />{feature}</li>)}</ul><div className={s.buyRow}><div className={s.quantity}><button type="button" onClick={() => setQuantity(Math.max(1, chosenQuantity - 1))} disabled={quantity <= 1} aria-label="Diminuer la quantité"><Minus size={16} /></button><output aria-label="Quantité">{chosenQuantity || 0}</output><button type="button" onClick={() => setQuantity(Math.min(availableQuantity, chosenQuantity + 1))} disabled={quantity >= availableQuantity} aria-label="Augmenter la quantité"><Plus size={16} /></button></div><button type="button" className={s.primary} onClick={addProduct} disabled={!chosenQuantity}><ShoppingBag size={19} />{chosenQuantity ? "Ajouter au panier" : "Quantité maximale au panier"}<ArrowRight size={18} /></button></div><p className={s.shippingInfo}><Truck size={18} />Livraison · estimation de 5 à 10 jours ouvrés</p><p className={s.secureInfo}><LockKeyhole size={14} />Paiement sécurisé par la boutique</p><div className="pbh-paymentTrustpilot"><TrustpilotSummary /></div><Link href="/produit" className={s.textLink}>Tous les détails du produit <ArrowRight size={16} /></Link></div>
     </section>
 
     <section className={s.advantages} aria-labelledby="advantages-title"><div className={s.section}><div className={s.sectionHeading}><span className={s.eyebrow}>Les petits détails de votre rituel</span><h2 id="advantages-title">Pensée pour vous. Pour votre confort.<br />Pour votre <em>liberté.</em></h2></div><div className={s.advantageCards}>{benefits.map(({ icon: Icon, title, detail, technical }) => <article key={title}><Icon strokeWidth={1.2} /><h3>{title}</h3><p>{detail}</p>{technical && <span>{technical}</span>}</article>)}</div></div></section>
@@ -281,7 +280,7 @@ export function ReferenceHome() {
 
     <section className={`${s.section} ${s.faqSection}`} aria-labelledby="faq-title"><div><span className={s.eyebrow}>On prend le temps de vous répondre</span><h2 id="faq-title">Toutes vos questions,<br />nos <em>réponses.</em></h2><p>Un doute ? Notre équipe est à votre écoute.</p><Link href="/contact" className={s.textLink}>Nous contacter <ArrowRight size={16} /></Link></div><div className={s.faqList}>{faq.map(([question, answer], i) => <details key={question}><summary><span><small>{String(i + 1).padStart(2, "0")}</small>{question}</span><Plus size={18} /></summary><div><p>{answer}</p>{i === 8 && <Link href="/suivi">Suivre ma commande →</Link>}{i === 9 && <Link href="/retours">Consulter les conditions de retour →</Link>}</div></details>)}</div></section>
 
-    <section className={s.lastCta} aria-labelledby="last-title"><div className={s.lastPhoto}><Image src="/photos/product-hero-square.webp" alt="Ceinture Princess Bloom rose sur satin avec des fleurs délicates" fill sizes="(max-width: 650px) 100vw, 50vw" /></div><div className={s.lastCopy}><Crown strokeWidth={1} /><span className={s.eyebrow}>Votre prochain moment pour vous</span><h2 id="last-title">Une douceur<br />qui prend soin<br /><em>de vous</em> ♡</h2><p>Accordez-vous un moment de confort, à votre rythme.</p><strong>{money(price)}</strong><Link href="/produit" className={s.primary}>Je découvre ma ceinture <ArrowRight /></Link><small><LockKeyhole size={13} />Paiement sécurisé<span>·</span>Livraison offerte</small></div></section>
+    <section className={s.lastCta} aria-labelledby="last-title"><div className={s.lastPhoto}><Image src="/photos/product-hero-square.webp" alt="Ceinture Princess Bloom rose sur satin avec des fleurs délicates" fill sizes="(max-width: 650px) 100vw, 50vw" /></div><div className={s.lastCopy}><Crown strokeWidth={1} /><span className={s.eyebrow}>Votre prochain moment pour vous</span><h2 id="last-title">Une douceur<br />qui prend soin<br /><em>de vous</em> ♡</h2><p>Accordez-vous un moment de confort, à votre rythme.</p><strong>{money(price)}</strong><button type="button" className={s.primary} disabled={checkoutPending} onClick={() => startCheckout(getShopifyCheckoutUrl([{ id: product.id, quantity: 1 }]))}>Commander <ArrowRight /></button><small><LockKeyhole size={13} />Paiement sécurisé<span>·</span>Livraison calculée au paiement</small></div></section>
 
     <section className={`${s.section} ${s.newsletter}`} aria-labelledby="newsletter-title"><div><Mail strokeWidth={1.15} /><span className={s.eyebrow}>Gardons le lien</span><h2 id="newsletter-title">Un peu de douceur<br />dans votre <em>boîte mail.</em></h2><p>Recevez nos conseils bien-être et les actualités Princess Bloom.</p></div><form aria-describedby="newsletter-status" onSubmit={event => event.preventDefault()}><label htmlFor="home-newsletter-email">Votre adresse e-mail</label><div className={s.newsletterField}><input id="home-newsletter-email" type="email" autoComplete="email" placeholder="vous@exemple.fr" disabled /><button type="submit" disabled>Prochainement <ArrowRight size={18} /></button></div><label className={s.consent}><input type="checkbox" disabled />Je souhaite recevoir les nouvelles de Princess Bloom. <Link href="/confidentialite">Confidentialité</Link></label><p id="newsletter-status">Les inscriptions ne sont pas encore ouvertes. Aucune adresse n’est enregistrée depuis ce formulaire.</p></form></section>
 

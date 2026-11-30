@@ -1,7 +1,8 @@
 "use client";
 
 import { CHECKOUT_CATALOG } from "@/lib/checkout";
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { BELT_PRICE, BELT_PRODUCT_ID, isValidQuantity } from "@/lib/shopify-checkout";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 export type CartItem = {
   id: string;
@@ -13,6 +14,8 @@ export type CartItem = {
 
 type StoreContextValue = {
   cart: CartItem[];
+  checkoutPending: boolean;
+  startCheckout: (url: string | null) => void;
   cartDrawerOpen: boolean;
   openCartDrawer: () => void;
   closeCartDrawer: () => void;
@@ -38,6 +41,8 @@ const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const checkoutLock = useRef(false);
+  const [checkoutPending, setCheckoutPending] = useState(false);
   const [storageReady, setStorageReady] = useState(false);
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const openCartDrawer = () => setCartDrawerOpen(true);
@@ -50,10 +55,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     /* eslint-disable react-hooks/set-state-in-effect */
     try {
       const storedCart = localStorage.getItem(CART_KEY);
-      if (storedCart) setCart(JSON.parse(storedCart).map((item: CartItem) => {
-        const entry = CHECKOUT_CATALOG[item.id as keyof typeof CHECKOUT_CATALOG];
-        return entry ? { ...item, name: entry.name, price: entry.price / 100, image: "/photos/product-hero-square.webp" } : item;
-      }));
+      if (storedCart) {
+        const items: (CartItem | null)[] = JSON.parse(storedCart);
+        setCart(items.flatMap(item => {
+          if (!item || !Object.hasOwn(CHECKOUT_CATALOG, item.id) || !isValidQuantity(item.quantity)) return [];
+          const entry = CHECKOUT_CATALOG[item.id as keyof typeof CHECKOUT_CATALOG];
+          return [{
+            ...item,
+            name: entry.name,
+            price: item.id === BELT_PRODUCT_ID ? BELT_PRICE : entry.price / 100,
+            image: "/photos/product-hero-square.webp",
+          }];
+        }));
+      }
     } catch { /* Keep an empty cart if storage is unavailable or invalid. */ }
     try {
       const storedOrder = localStorage.getItem(ORDER_KEY);
@@ -73,11 +87,35 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     try { localStorage.setItem(ORDER_KEY, JSON.stringify(orderData)); } catch { /* Checkout still works without persistence. */ }
   }, [orderData, storageReady]);
 
+  useEffect(() => {
+    function resetCheckout() {
+      checkoutLock.current = false;
+      setCheckoutPending(false);
+    }
+    window.addEventListener("pageshow", resetCheckout);
+    return () => window.removeEventListener("pageshow", resetCheckout);
+  }, []);
+
+  const startCheckout = (url: string | null) => {
+    if (!url || checkoutLock.current) return;
+    checkoutLock.current = true;
+    setCheckoutPending(true);
+    try {
+      window.location.assign(url);
+    } catch (error) {
+      checkoutLock.current = false;
+      setCheckoutPending(false);
+      throw error;
+    }
+  };
+
   const addToCart = (item: CartItem) => {
+    if (item.id !== BELT_PRODUCT_ID || !isValidQuantity(item.quantity)) return;
     openCartDrawer();
     setCart((current) => {
       const existing = current.find((entry) => entry.id === item.id);
       if (existing) {
+        if (!isValidQuantity(existing.quantity + item.quantity)) return current;
         return current.map((entry) =>
           entry.id === item.id ? { ...entry, quantity: entry.quantity + item.quantity } : entry,
         );
@@ -87,6 +125,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateQuantity = (id: string, quantity: number) => {
+    if (quantity !== 0 && !isValidQuantity(quantity)) return;
     setCart((current) =>
       current
         .map((entry) => (entry.id === id ? { ...entry, quantity: Math.max(0, quantity) } : entry))
@@ -125,6 +164,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const value: StoreContextValue = {
     cart,
+    checkoutPending,
+    startCheckout,
     cartDrawerOpen,
     openCartDrawer,
     closeCartDrawer,
