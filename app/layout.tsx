@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./home-premium.css";
 import { ChatbotWidget } from "@/components/chatbot-widget";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -36,6 +37,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" className={`${display.variable} ${sans.variable} h-full`}>
       <body className="min-h-screen bg-[#F9F0EC] text-[#493238] antialiased">
         <StoreProvider>
+          <div className="shipping-banner pbh-promo">
+            <span className="sr-only">Livraison gratuite</span>
+            <div className="pbh-marqueeTrack pbh-promoTrack" aria-hidden="true">
+              {[0, 1].map(group => (
+                <div key={group} className="pbh-marqueeGroup pbh-promoGroup">
+                  {[0, 1, 2, 3].map(item => <span key={item} className="pbh-promoItem">Livraison gratuite</span>)}
+                </div>
+              ))}
+            </div>
+          </div>
           <SiteHeader />
           <div className="min-h-[calc(100vh-13rem)]">{children}</div>
           <SiteFooter />

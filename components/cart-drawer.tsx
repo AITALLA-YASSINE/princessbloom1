@@ -38,7 +38,7 @@ export function CartDrawer() {
         <header className="cart-drawer-heading"><h2 id="cart-drawer-title">Votre panier <span className="cart-drawer-count" aria-label={`${itemCount} article${itemCount > 1 ? "s" : ""}`} aria-live="polite">{itemCount}</span></h2><button type="button" className="cart-drawer-close" aria-label="Fermer le panier" onClick={closeCartDrawer} autoFocus><X /></button></header>
         <div className="cart-drawer-body">
           {cart.length > 0 ? <>
-            <div className="cart-drawer-shipping"><p><Truck />Les frais de livraison sont calculés au paiement.</p></div>
+            <div className="cart-drawer-shipping"><p><Truck />Livraison gratuite</p></div>
             <div className="cart-drawer-success" role="status"><Check />Produit ajouté à votre panier</div>
             <div className="cart-drawer-items">
               {cart.map(item => <article key={item.id} className="cart-drawer-item">
@@ -56,8 +56,8 @@ export function CartDrawer() {
 
             <div className="cart-drawer-summary-line"><span>Sous-total</span><span aria-live="polite">{euros(subtotal)}</span></div>
 
-            <div className="cart-drawer-summary-line"><span>Livraison</span><span>Calculée au paiement</span></div>
-            <div className="cart-drawer-total"><span>Total · {itemCount} article{itemCount > 1 ? "s" : ""}</span><strong aria-live="polite">Calculé au paiement</strong></div>
+            <div className="cart-drawer-summary-line"><span>Livraison</span><span>Gratuite</span></div>
+            <div className="cart-drawer-total"><span>Total · {itemCount} article{itemCount > 1 ? "s" : ""}</span><strong aria-live="polite">{euros(subtotal)}</strong></div>
             <button type="button" className="cart-drawer-checkout" disabled={!checkoutUrl || checkoutPending} onClick={() => startCheckout(checkoutUrl)}><LockKeyhole />Paiement sécurisé<ArrowRight /></button>
             {!checkoutUrl && <p className="cart-drawer-secure">Retirez les articles indisponibles pour continuer.</p>}
             <p className="cart-drawer-secure"><LockKeyhole />Paiement sécurisé</p>

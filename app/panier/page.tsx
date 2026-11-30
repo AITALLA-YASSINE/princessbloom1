@@ -65,8 +65,7 @@ export default function CartPage() {
             <h2 className="text-xl font-semibold text-[#493238]">Récapitulatif</h2>
             <div className="mt-5 space-y-3 text-sm text-[#493238]/75">
               <div className="flex justify-between"><span>Sous-total</span><span>{subtotal.toFixed(2)} €</span></div>
-              <div className="flex justify-between"><span>Livraison</span><span>Calculée au paiement</span></div>
-              <div className="flex justify-between"><span>Remise</span><span>Validée au paiement</span></div>
+              <div className="flex justify-between"><span>Livraison</span><span>Gratuite</span></div>
             </div>
 
             <div className="mt-5 rounded-[1.25rem] bg-white p-3">
@@ -82,7 +81,7 @@ export default function CartPage() {
 
             <div className="mt-5 border-t border-[#493238]/10 pt-4 text-lg font-semibold text-[#493238] flex justify-between">
               <span>Total</span>
-              <span>Calculé au paiement</span>
+              <span>{subtotal.toFixed(2).replace(".", ",")} €</span>
             </div>
 
             <button type="button" disabled={!checkoutUrl || checkoutPending} onClick={() => startCheckout(checkoutUrl)} className="mt-6 inline-flex w-full justify-center rounded-full bg-[#b77b8c] px-6 py-3 text-sm font-medium text-white">
