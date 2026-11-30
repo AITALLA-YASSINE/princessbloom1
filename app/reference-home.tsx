@@ -9,7 +9,7 @@ import { useStore } from "@/components/store-provider";
 import { PaymentLogos } from "@/components/payment-logos";
 import { product } from "@/lib/site-data";
 import { CHECKOUT_CATALOG } from "@/lib/checkout";
-import { getShopifyCheckoutUrl, MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
+import { MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
 import "./home-premium.css";
 
 // The project CSS loader processes modules as global CSS. Unique names keep
@@ -80,7 +80,6 @@ const s = {
   productDetails: "pbh-productDetails",
   productGallery: "pbh-productGallery",
   productSection: "pbh-productSection",
-  promo: "pbh-promo",
   quantity: "pbh-quantity",
   reassurance: "pbh-reassurance",
   reviewPlaceholder: "pbh-reviewPlaceholder",
@@ -202,7 +201,7 @@ function ComparisonTable() {
 
 export function ReferenceHome() {
   const pathname = usePathname();
-  const { itemCount, addToCart, cart, openCartDrawer, checkoutPending, startCheckout } = useStore();
+  const { itemCount, addToCart, cart, openCartDrawer } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -220,7 +219,6 @@ export function ReferenceHome() {
   return <main className={s.home} data-home-reference={pathname === "/" ? "active" : undefined}>
     <a href="#accueil-contenu" className={s.skipLink}>Aller au contenu</a>
     <div className={s.heroWorld}>
-      <div className={s.promo}><div className="pbh-marqueeTrack pbh-promoTrack">{[0, 1].map(copy => <div className="pbh-marqueeGroup pbh-promoGroup" key={copy} aria-hidden={copy === 1 ? true : undefined}>{[0, 1, 2].map(item => <span className="pbh-promoItem" key={item} aria-hidden={item > 0 ? true : undefined}>Paiement sécurisé avec <strong>Shopify</strong><Heart size={12} aria-hidden="true" /></span>)}</div>)}</div></div>
       <header className={s.header} onKeyDown={event => { if (event.key === "Escape") closeMenu(); }}>
         <div className={s.headerInner}>
           <button ref={menuRef} type="button" className={s.menuButton} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="home-navigation">{menuOpen ? <X /> : <Menu />}</button>
@@ -280,7 +278,7 @@ export function ReferenceHome() {
 
     <section className={`${s.section} ${s.faqSection}`} aria-labelledby="faq-title"><div><span className={s.eyebrow}>On prend le temps de vous répondre</span><h2 id="faq-title">Toutes vos questions,<br />nos <em>réponses.</em></h2><p>Un doute ? Notre équipe est à votre écoute.</p><Link href="/contact" className={s.textLink}>Nous contacter <ArrowRight size={16} /></Link></div><div className={s.faqList}>{faq.map(([question, answer], i) => <details key={question}><summary><span><small>{String(i + 1).padStart(2, "0")}</small>{question}</span><Plus size={18} /></summary><div><p>{answer}</p>{i === 8 && <Link href="/suivi">Suivre ma commande →</Link>}{i === 9 && <Link href="/retours">Consulter les conditions de retour →</Link>}</div></details>)}</div></section>
 
-    <section className={s.lastCta} aria-labelledby="last-title"><div className={s.lastPhoto}><Image src="/photos/product-hero-square.webp" alt="Ceinture Princess Bloom rose sur satin avec des fleurs délicates" fill sizes="(max-width: 650px) 100vw, 50vw" /></div><div className={s.lastCopy}><Crown strokeWidth={1} /><span className={s.eyebrow}>Votre prochain moment pour vous</span><h2 id="last-title">Une douceur<br />qui prend soin<br /><em>de vous</em> ♡</h2><p>Accordez-vous un moment de confort, à votre rythme.</p><strong>{money(price)}</strong><button type="button" className={s.primary} disabled={checkoutPending} onClick={() => startCheckout(getShopifyCheckoutUrl([{ id: product.id, quantity: 1 }]))}>Commander <ArrowRight /></button><small><LockKeyhole size={13} />Paiement sécurisé<span>·</span>Livraison calculée au paiement</small></div></section>
+    <section className={s.lastCta} aria-labelledby="last-title"><div className={s.lastPhoto}><Image src="/photos/product-hero-square.webp" alt="Ceinture Princess Bloom rose sur satin avec des fleurs délicates" fill sizes="(max-width: 650px) 100vw, 50vw" /></div><div className={s.lastCopy}><Crown strokeWidth={1} /><span className={s.eyebrow}>Votre prochain moment pour vous</span><h2 id="last-title">Une douceur<br />qui prend soin<br /><em>de vous</em> ♡</h2><p>Accordez-vous un moment de confort, à votre rythme.</p><strong>{money(price)}</strong><Link href="/produit" className={s.primary}>Je découvre ma ceinture <ArrowRight /></Link><small><LockKeyhole size={13} />Paiement sécurisé<span>·</span>Livraison calculée au paiement</small></div></section>
 
     <section className={`${s.section} ${s.newsletter}`} aria-labelledby="newsletter-title"><div><Mail strokeWidth={1.15} /><span className={s.eyebrow}>Gardons le lien</span><h2 id="newsletter-title">Un peu de douceur<br />dans votre <em>boîte mail.</em></h2><p>Recevez nos conseils bien-être et les actualités Princess Bloom.</p></div><form aria-describedby="newsletter-status" onSubmit={event => event.preventDefault()}><label htmlFor="home-newsletter-email">Votre adresse e-mail</label><div className={s.newsletterField}><input id="home-newsletter-email" type="email" autoComplete="email" placeholder="vous@exemple.fr" disabled /><button type="submit" disabled>Prochainement <ArrowRight size={18} /></button></div><label className={s.consent}><input type="checkbox" disabled />Je souhaite recevoir les nouvelles de Princess Bloom. <Link href="/confidentialite">Confidentialité</Link></label><p id="newsletter-status">Les inscriptions ne sont pas encore ouvertes. Aucune adresse n’est enregistrée depuis ce formulaire.</p></form></section>
 

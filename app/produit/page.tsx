@@ -5,7 +5,7 @@ import "./carousel.css";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleHelp, Feather, Flower2, LockKeyhole, ShoppingBag, Sparkles, Star, Truck, UserRound, Waves } from "lucide-react";
 import { useStore } from "@/components/store-provider";
-import { getShopifyCheckoutUrl, MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
+import { MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
 import { product } from "@/lib/site-data";
 import { PaymentLogos } from "@/components/payment-logos";
 
@@ -21,7 +21,7 @@ function ProductVisual({ view = 0, className = "" }: { view?: number; className?
 }
 
 export default function ProductPage() {
-  const { addToCart, cart, checkoutPending, startCheckout } = useStore();
+  const { addToCart, cart } = useStore();
   const canAdd = (cart.find(item => item.id === product.id)?.quantity ?? 0) < MAX_CART_QUANTITY;
   const [activeImage, setActiveImage] = useState(0);
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
@@ -57,7 +57,6 @@ export default function ProductPage() {
           <div className="pb-price"><strong>{price.toFixed(2).replace(".", ",")} €</strong></div>
           <ul className="pb-features">{["Soulage efficacement les douleurs de règles", "Chaleur douce et réglable (5 niveaux)", "Massage relaxant (4 modes de vibration)", "Confortable, légère et discrète"].map(text => <li key={text}><Check />{text}</li>)}</ul>
           <button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}><ShoppingBag />Ajouter au panier<ArrowRight /></button>
-          <div className="mt-2"><button type="button" className="pb-add" disabled={checkoutPending} onClick={() => startCheckout(getShopifyCheckoutUrl([{ id: product.id, quantity: 1 }]))}>Acheter maintenant<ArrowRight /></button></div>
           <div className="pb-payment"><strong><LockKeyhole /> Paiement sécurisé</strong><PaymentLogos /></div>
           <section className="pb-questions"><h2><Sparkles />Une question sur cette ceinture ?</h2><div className="pb-question-grid">{questions.map(({question, answer}, i) => <div key={question}><button aria-expanded={openQuestion === i} aria-controls={`answer-${i}`} onClick={() => setOpenQuestion(openQuestion === i ? null : i)}><CircleHelp />{question}</button>{openQuestion === i && <p id={`answer-${i}`}>{answer}</p>}</div>)}</div></section>
           <Link className="pb-shipping" href="/livraison"><Truck /><span><strong>Livraison en 5 à 10 jours ouvrés</strong><small>Préparée et expédiée sous 48 h, avec un suivi de commande.</small></span></Link>

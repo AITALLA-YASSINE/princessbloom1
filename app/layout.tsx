@@ -36,15 +36,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" className={`${display.variable} ${sans.variable} h-full`}>
       <body className="min-h-screen bg-[#F9F0EC] text-[#493238] antialiased">
         <StoreProvider>
-          <div className="site-promo overflow-hidden bg-[#493238] text-white">
-            <div className="py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.22em]">
-              <div className="promo-track">
-                <span>PAIEMENT SÉCURISÉ AVEC SHOPIFY •</span>
-                <span>PAIEMENT SÉCURISÉ AVEC SHOPIFY •</span>
-                <span>PAIEMENT SÉCURISÉ AVEC SHOPIFY •</span>
-              </div>
-            </div>
-          </div>
           <SiteHeader />
           <div className="min-h-[calc(100vh-13rem)]">{children}</div>
           <SiteFooter />
