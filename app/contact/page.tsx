@@ -17,7 +17,7 @@ export default function ContactPage() {
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#b77b8c]">Contact</p>
           <h1 className="mt-4 text-4xl text-[#493238]">Une équipe à votre écoute</h1>
           <p className="mt-4 text-sm leading-7 text-[#493238]/75">
-            Support : contact@krypttech.com <br />
+            Support : contact@princessbloom.fr <br />
             Réponse habituellement sous 24 à 48h.
           </p>
         </div>

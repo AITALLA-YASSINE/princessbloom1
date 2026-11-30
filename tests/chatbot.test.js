@@ -11,5 +11,5 @@ test('chatbot answers common product questions', () => {
 
 test('chatbot redirects to contact for personalized questions', () => {
   const reply = getChatbotReply('je veux parler avec toi');
-  assert.match(reply, /contact@krypttech.com|contact/i);
+  assert.match(reply, /contact@princessbloom.fr/i);
 });

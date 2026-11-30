@@ -11,9 +11,7 @@ export default function ConditionsGeneralesPage() {
             <p className="mt-3">Le site est exploité par Princess Bloom.</p>
             <div className="mt-3 rounded-[1.25rem] bg-[#f9efe9] p-5">
               <p className="font-semibold text-[#493238]">Princess Bloom</p>
-              <p>Numéro d'immatriculation / EIN : 0008118228</p>
-              <p>Adresse : 8206 Louisiana Blvd NE, Ste A #10196, Albuquerque, New Mexico 87113, US</p>
-              <p>E-mail : contact@krypttech.com</p>
+              <p>E-mail : contact@princessbloom.fr</p>
             </div>
           </section>
 
@@ -58,7 +56,7 @@ export default function ConditionsGeneralesPage() {
               Les produits sont livrés à l'adresse indiquée par le client, dans les zones de livraison proposées sur le site. Les délais de livraison sont indiqués avant validation de la commande.
             </p>
             <p className="mt-3">
-              En cas de retard important, le client peut se prévaloir des droits prévus par la réglementation applicable et nous contacter à contact@krypttech.com.
+              En cas de retard important, le client peut se prévaloir des droits prévus par la réglementation applicable et nous contacter à contact@princessbloom.fr.
             </p>
           </section>
 
@@ -72,7 +70,7 @@ export default function ConditionsGeneralesPage() {
           <section>
             <h2 className="text-2xl text-[#493238]">9. Droit de rétractation</h2>
             <p className="mt-3">
-              Le client dispose du droit de rétractation prévu par la législation applicable. En cas d'exercice de ce droit, le client informe Princess Bloom par e-mail à contact@krypttech.com et renvoie le produit conformément aux conditions exposées dans notre politique de retour.
+              Le client dispose du droit de rétractation prévu par la législation applicable. En cas d'exercice de ce droit, le client informe Princess Bloom par e-mail à contact@princessbloom.fr et renvoie le produit conformément aux conditions exposées dans notre politique de retour.
             </p>
           </section>
 
@@ -86,7 +84,7 @@ export default function ConditionsGeneralesPage() {
           <section>
             <h2 className="text-2xl text-[#493238]">11. Service client</h2>
             <p className="mt-3">
-              Pour toute question, réclamation ou demande d'assistance, le client peut contacter Princess Bloom à l'adresse suivante : contact@krypttech.com.
+              Pour toute question, réclamation ou demande d'assistance, le client peut contacter Princess Bloom à l'adresse suivante : contact@princessbloom.fr.
             </p>
           </section>
 

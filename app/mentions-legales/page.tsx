@@ -19,8 +19,7 @@ export default function MentionsLegalesPage() {
 
           <section>
             <h2 className="text-2xl text-[#493238]">Hébergement</h2>
-            <p className="mt-3">Hébergeur du site : [Nom et coordonnées de l&apos;hébergeur]</p>
-            <p className="mt-3">Le système de commande et de paiement est assuré par Shopify.</p>
+            <p className="mt-3">Hébergement du site Princess Bloom par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
           </section>
 
           <section>

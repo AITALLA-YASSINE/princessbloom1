@@ -13,9 +13,7 @@ export default function ConfidentialitePage() {
           <section>
             <h2 className="text-2xl text-[#493238]">1. Responsable du traitement</h2>
             <p className="mt-3">Princess Bloom</p>
-            <p>Numéro d'immatriculation / EIN : 0008118228</p>
-            <p>Adresse : 8206 Louisiana Blvd NE, Ste A #10196, Albuquerque, New Mexico 87113, US</p>
-            <p>E-mail : contact@krypttech.com</p>
+            <p>E-mail : contact@princessbloom.fr</p>
           </section>
 
           <section>
@@ -70,14 +68,14 @@ export default function ConfidentialitePage() {
           <section>
             <h2 className="text-2xl text-[#493238]">9. Droits des utilisateurs</h2>
             <p className="mt-3">
-              Le client peut demander l'accès, la rectification, la suppression ou la limitation de ses données personnelles, ainsi que le retrait de son consentement lorsque cela est applicable. Les demandes peuvent être envoyées à contact@kryptech.com.
+              Le client peut demander l'accès, la rectification, la suppression ou la limitation de ses données personnelles, ainsi que le retrait de son consentement lorsque cela est applicable. Les demandes peuvent être envoyées à contact@princessbloom.fr.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl text-[#493238]">10. Contact</h2>
             <p className="mt-3">
-              Pour toute question relative à cette politique ou à vos données personnelles, vous pouvez nous contacter à contact@kryptech.com.
+              Pour toute question relative à cette politique ou à vos données personnelles, vous pouvez nous contacter à contact@princessbloom.fr.
             </p>
           </section>
         </div>
