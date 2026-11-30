@@ -130,7 +130,7 @@ const faq = [
   ["Peut-on l’utiliser sous les vêtements ?", "Elle peut se porter sous des vêtements amples, à condition de ne pas comprimer le boîtier ni la sangle et de respecter les consignes du fabricant."],
   ["Comment entretenir la ceinture ?", "Éteignez et débranchez la ceinture avant de passer un chiffon légèrement humide. Ne plongez pas l’appareil dans l’eau. Consultez la notice avant tout autre nettoyage."],
   ["Quels sont les délais de livraison ?", "La livraison est offerte. Le délai estimé est de 3 à 5 jours ouvrés."],
-  ["Comment suivre ma commande ?", "Rendez-vous sur la page Suivi de commande avec les informations de votre commande. Contactez le service client si nécessaire."],
+  ["Comment suivre ma commande ?", "À l’expédition, ouvrez le lien de suivi dans l’e-mail d’expédition. Contactez le service client si vous avez besoin d’aide."],
   ["Comment effectuer un retour ?", "Consultez la page Retours pour les conditions applicables, puis contactez le service client avant le renvoi. Les modalités de retour et de remboursement y sont détaillées."],
   ["Quels sont les moyens de paiement ?", "Le paiement par carte et Klarna sont configurés dans la boutique. Les moyens effectivement disponibles s’affichent lors du paiement selon votre éligibilité et votre appareil."],
   ["Quelles précautions d’utilisation faut-il respecter ?", "Lisez la notice avant utilisation. Commencez avec une chaleur douce, n’utilisez pas l’appareil sur une peau irritée et arrêtez en cas d’inconfort. En cas de doute sur votre situation personnelle, demandez conseil à un professionnel de santé."],
