@@ -6,7 +6,7 @@ export default function ReviewsPage() {
     <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-10 text-center">
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#b77b8c]">Avis clients</p>
-        <h1 className="mt-4 text-4xl font-semibold text-[#493238]">Des avis authentiques, sans artifices</h1>
+        <h1 className="mt-4 text-4xl font-semibold text-[#493238]">Avis sur la ceinture Princess Bloom</h1>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
@@ -24,13 +24,6 @@ export default function ReviewsPage() {
             </div>
           </article>
         ))}
-      </div>
-
-      <div className="mt-16 rounded-[2rem] border border-dashed border-[#493238]/20 bg-[#f5ece9] p-8 text-center">
-        <h2 className="text-2xl text-[#493238]">Aucun avis authentique pour le moment</h2>
-        <p className="mt-3 text-sm text-[#493238]/70">
-          Les avis seront affichés ici après validation de leur authenticité et de leur conformité.
-        </p>
       </div>
     </main>
   );

@@ -27,6 +27,7 @@ const sans = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://princessbloom.fr"),
   title: "Princess Bloom | Votre bien-être discret",
   description:
     "Boutique premium Princess Bloom — Ceinture Menstruelle Chauffante pour les règles douloureuses pensée pour accompagner vos journées avec douceur.",
