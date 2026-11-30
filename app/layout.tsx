@@ -38,11 +38,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-[#F9F0EC] text-[#493238] antialiased">
         <StoreProvider>
           <div className="shipping-banner pbh-promo">
-            <span className="sr-only">Livraison gratuite</span>
+            <span className="sr-only">Livraison offerte</span>
             <div className="pbh-marqueeTrack pbh-promoTrack" aria-hidden="true">
               {[0, 1].map(group => (
                 <div key={group} className="pbh-marqueeGroup pbh-promoGroup">
-                  {[0, 1, 2, 3].map(item => <span key={item} className="pbh-promoItem">Livraison gratuite</span>)}
+                  {[0, 1, 2, 3].map(item => <span key={item} className="pbh-promoItem">Livraison offerte</span>)}
                 </div>
               ))}
             </div>

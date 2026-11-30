@@ -65,7 +65,7 @@ export default function CartPage() {
             <h2 className="text-xl font-semibold text-[#493238]">Récapitulatif</h2>
             <div className="mt-5 space-y-3 text-sm text-[#493238]/75">
               <div className="flex justify-between"><span>Sous-total</span><span>{subtotal.toFixed(2)} €</span></div>
-              <div className="flex justify-between"><span>Livraison</span><span>Gratuite</span></div>
+              <div className="flex justify-between"><span>Livraison</span><span>Offerte</span></div>
             </div>
 
             <div className="mt-5 rounded-[1.25rem] bg-white p-3">
