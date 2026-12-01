@@ -18,11 +18,6 @@ export default function MentionsLegalesPage() {
           </section>
 
           <section>
-            <h2 className="text-2xl text-[#493238]">Hébergement</h2>
-            <p className="mt-3">Hébergement du site Princess Bloom par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
-          </section>
-
-          <section>
             <h2 className="text-2xl text-[#493238]">Propriété intellectuelle</h2>
             <p className="mt-3">
               Les contenus originaux de Princess Bloom, notamment les textes, logos et éléments graphiques, sont protégés par les droits de propriété intellectuelle applicables.
