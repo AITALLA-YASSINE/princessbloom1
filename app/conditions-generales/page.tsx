@@ -10,7 +10,7 @@ export default function ConditionsGeneralesPage() {
             <h2 className="text-2xl text-[#493238]">1. Identification du vendeur</h2>
             <p className="mt-3">Le site est exploité par Princess Bloom.</p>
             <div className="mt-3 rounded-[1.25rem] bg-[#f9efe9] p-5">
-              <p className="font-semibold text-[#493238]">Princess Bloom</p>
+              <p><strong className="text-[#493238]">Vendeur :</strong> Princess Bloom</p>
               <p>E-mail : contact@princessbloom.fr</p>
             </div>
           </section>

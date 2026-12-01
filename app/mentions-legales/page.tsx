@@ -11,7 +11,7 @@ export default function MentionsLegalesPage() {
             <h2 className="text-2xl text-[#493238]">Présentation du site</h2>
             <p className="mt-3">Princess Bloom est une boutique en ligne spécialisée dans les produits de bien-être et de confort féminin.</p>
             <div className="mt-3 rounded-[1.25rem] bg-[#f9efe9] p-5">
-              <p><strong>Nom commercial :</strong> Princess Bloom</p>
+              <p><strong>Vendeur :</strong> Princess Bloom</p>
               <p><strong>Site internet :</strong> <a className="underline" href="https://princessbloom.fr">https://princessbloom.fr</a></p>
               <p><strong>Adresse e-mail :</strong> <a className="underline" href="mailto:contact@princessbloom.fr">contact@princessbloom.fr</a></p>
             </div>
