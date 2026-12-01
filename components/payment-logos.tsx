@@ -14,7 +14,6 @@ const logos = [
   { file: "mbway", name: "MB WAY", method: "mb_way" },
   { file: "paypal-full", name: "PayPal", method: "paypal" },
   { file: "satispay", name: "Satispay", method: "satispay" },
-  { file: "scalapay", name: "Scalapay", method: "scalapay" },
   { file: "shopify_pay", name: "Shop Pay", method: "shop_pay" },
   { file: "klarna", name: "Klarna", method: "klarna" },
   { file: "visa", name: "Visa", method: "card" },
