@@ -26,7 +26,6 @@ const s = {
   compareIndex: "pbh-compareIndex",
   compareNote: "pbh-compareNote",
   comparison: "pbh-comparison",
-  consent: "pbh-consent",
   crown: "pbh-crown",
   desktopBreak: "pbh-desktopBreak",
   education: "pbh-education",
@@ -68,7 +67,6 @@ const s = {
   navigation: "pbh-navigation",
   neutralProof: "pbh-neutralProof",
   newsletter: "pbh-newsletter",
-  newsletterField: "pbh-newsletterField",
   photoCaption: "pbh-photoCaption",
   photoLabel: "pbh-photoLabel",
   playIcon: "pbh-playIcon",
@@ -186,7 +184,7 @@ function ComparisonTable() {
   </div>;
 }
 
-export function ReferenceHome() {
+export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
   const pathname = usePathname();
   const { itemCount, addToCart, cart, openCartDrawer } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -266,7 +264,12 @@ export function ReferenceHome() {
 
     <section className={s.lastCta} aria-labelledby="last-title"><div className={s.lastPhoto}><Image src="/photos/product-hero-square.webp" alt="Ceinture Princess Bloom rose sur satin avec des fleurs délicates" fill sizes="(max-width: 650px) 100vw, 50vw" /></div><div className={s.lastCopy}><Crown strokeWidth={1} /><span className={s.eyebrow}>Votre prochain moment pour vous</span><h2 id="last-title">Une douceur<br />qui prend soin<br /><em>de vous</em> ♡</h2><p>Accordez-vous un moment de confort, à votre rythme.</p><strong>{money(price)}</strong><Link href="/produit" className={s.primary}>Je découvre ma ceinture <ArrowRight /></Link><small><LockKeyhole size={13} />Paiement sécurisé<span>·</span>Livraison offerte</small></div></section>
 
-    <section className={`${s.section} ${s.newsletter}`} aria-labelledby="newsletter-title"><div><Mail strokeWidth={1.15} /><span className={s.eyebrow}>Gardons le lien</span><h2 id="newsletter-title">Un peu de douceur<br />dans votre <em>boîte mail.</em></h2><p>Recevez nos conseils bien-être et les actualités Princess Bloom.</p></div><form aria-describedby="newsletter-status" onSubmit={event => event.preventDefault()}><label htmlFor="home-newsletter-email">Votre adresse e-mail</label><div className={s.newsletterField}><input id="home-newsletter-email" type="email" autoComplete="email" placeholder="vous@exemple.fr" disabled /><button type="submit" disabled>Prochainement <ArrowRight size={18} /></button></div><label className={s.consent}><input type="checkbox" disabled />Je souhaite recevoir les nouvelles de Princess Bloom. <Link href="/confidentialite">Confidentialité</Link></label><p id="newsletter-status">Les inscriptions ne sont pas encore ouvertes. Aucune adresse n’est enregistrée depuis ce formulaire.</p></form></section>
+    {newsletterUrl && (
+      <section className={s.section + " " + s.newsletter} aria-labelledby="newsletter-title">
+        <div><Mail strokeWidth={1.15} /><h2 id="newsletter-title">Les nouvelles de Princess Bloom</h2><p>Recevez nos conseils bien-être et les actualités de la boutique.</p></div>
+        <div><a href={newsletterUrl} className={s.primary}>S’inscrire à la newsletter <ArrowRight size={18} /></a></div>
+      </section>
+    )}
 
     <footer className={s.footer}><div className={s.footerTop}><div className={s.footerBrand}><Image src="/massseur/logovrai.png" alt="Princess Bloom" width={1928} height={815} sizes="180px" /><p>Votre douceur, votre liberté.</p><Heart strokeWidth={1.1} /></div><div><h2>Découvrir</h2>{navigation.slice(1, 4).map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}<Link href="/avis">Avis clients</Link></div><div><h2>À votre écoute</h2>{[["/faq", "FAQ"], ["/contact", "Contact"], ["/suivi", "Suivi de commande"], ["/livraison", "Livraison"], ["/retours", "Retours"]].map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}</div><div><h2>En confiance</h2>{[["/mentions-legales", "Mentions légales"], ["/conditions-generales", "Conditions générales"], ["/confidentialite", "Confidentialité"], ["/cookies", "Cookies"]].map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}</div></div><PaymentLogos /><div className={s.footerBottom}><span>© Princess Bloom</span><span><LockKeyhole size={13} />Un moment de confiance, de douceur et de liberté.</span><a href="#home-title">Retour en haut ↑</a></div></footer>
 

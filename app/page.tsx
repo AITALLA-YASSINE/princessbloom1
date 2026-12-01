@@ -7,4 +7,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function Home() { return <ReferenceHome />; }
+export default function Home() {
+  const formUrl = process.env.NEWSLETTER_FORM_URL?.trim();
+  const newsletterUrl = formUrl?.startsWith("https://") && URL.canParse(formUrl) ? formUrl : undefined;
+
+  return <ReferenceHome newsletterUrl={newsletterUrl} />;
+}
