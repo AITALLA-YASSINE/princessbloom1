@@ -1,13 +1,13 @@
 import Image from "next/image";
 
 const photos = [
-  { file: "img_5001-coeur.webp", alt: "Ceinture Princess Bloom portée assise avec un haut blanc" },
-  { file: "img_5019-coeur.webp", alt: "Ceinture Princess Bloom portée avec une tenue violette" },
-  { file: "img_5010-coeur.webp", alt: "Ceinture Princess Bloom portée avec un haut blanc et un legging noir" },
+  { file: "img_5001-coeur-v2.webp", alt: "Ceinture Princess Bloom portée assise avec un haut blanc" },
+  { file: "img_5019-coeur-v2.webp", alt: "Ceinture Princess Bloom portée avec une tenue violette" },
+  { file: "img_5010-coeur-v2.webp", alt: "Ceinture Princess Bloom portée avec un haut blanc et un legging noir" },
   { file: "autree3.webp", alt: "Ceinture Princess Bloom portée avec une tenue bordeaux", width: 424, height: 632 },
-  { file: "img_5022-coeur.webp", alt: "Ceinture Princess Bloom portée avec un pantalon ample noir" },
-  { file: "img_5013-coeur.webp", alt: "Ceinture Princess Bloom portée avec une tenue de sport noire" },
-  { file: "img_5025-coeur.webp", alt: "Ceinture Princess Bloom portée sous une veste noire" },
+  { file: "img_5022-coeur-v2.webp", alt: "Ceinture Princess Bloom portée avec un pantalon ample noir" },
+  { file: "img_5013-coeur-v2.webp", alt: "Ceinture Princess Bloom portée avec une tenue de sport noire" },
+  { file: "img_5025-coeur-v2.webp", alt: "Ceinture Princess Bloom portée sous une veste noire" },
 ];
 
 export function ProductPhotoCarousel() {
