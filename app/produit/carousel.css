@@ -31,11 +31,21 @@
 .pb-gallery .pb-thumbnails button { border: 0; background: transparent; box-shadow: none; }
 .pb-gallery .pb-thumbnails button.is-active { outline: 2px solid #98364b; outline-offset: 3px; }
 
-.pb-review-track { display: flex; width: max-content; animation: pbReviewLoop 150s linear infinite; }
+.pb-review-track { display: flex; width: max-content; animation: pbCarouselLoop 150s linear infinite; }
 .pb-review-group { display: flex; flex: none; width: max-content; }
 .pb-review-item { flex: none; width: clamp(230px, 72vw, 310px); padding-inline-end: 12px; }
-@keyframes pbReviewLoop {
+@keyframes pbCarouselLoop {
   to { transform: translateX(-50%); }
+}
+
+.pb-photo-track { display: flex; width: max-content; animation: pbCarouselLoop 42s linear infinite; }
+.pb-photo-group { display: flex; flex: none; width: max-content; gap: 14px; padding-inline-end: 14px; }
+.pb-photo-slide { flex: none; width: clamp(174px, 45vw, 236px); }
+@media (prefers-reduced-motion: reduce) {
+  .pb-photo-track { display: block; width: 100%; animation: none; }
+  .pb-photo-group { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); padding-inline-end: 0; }
+  .pb-photo-group[aria-hidden="true"] { display: none; }
+  .pb-photo-slide { width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pb-review-track { display: block; width: 100%; animation: none; }

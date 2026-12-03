@@ -12,6 +12,7 @@ import { useStore } from "@/components/store-provider";
 import { MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
 import { product } from "@/lib/site-data";
 import { PaymentLogos } from "@/components/payment-logos";
+import { ProductPhotoCarousel } from "@/components/product-photo-carousel";
 
 const views = ["La ceinture Princess Bloom sur un satin rose", "La sangle ajustable et sa boucle", "Comparaison bouillotte et ceinture Princess Bloom", "La ceinture portée au quotidien", "La ceinture pendant un moment de lecture"];
 const questions = [
@@ -93,6 +94,7 @@ export default function ProductPage() {
         </section>
       </div>
       <div className="mx-auto mt-12 max-w-6xl space-y-14 pb-10 sm:mt-16 sm:space-y-20">
+        <ProductPhotoCarousel />
         <section className="grid items-center overflow-hidden rounded-[2rem] border border-[#781735]/10 bg-white md:grid-cols-2" aria-labelledby="product-specifications-title">
           <Image
             src="/photos/product-specifications.webp"
