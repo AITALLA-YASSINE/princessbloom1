@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import "./carousel.css";
+import Image from "next/image";
 import Link from "next/link";
+import { ComparisonTable } from "@/components/comparison-table";
 import { CustomerRating } from "@/components/customer-rating";
-import { CustomerReviews } from "@/components/customer-reviews";
+import { CustomerReviewCarousel } from "@/components/customer-review-carousel";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleHelp, Feather, Flower2, LockKeyhole, ShoppingBag, Sparkles, Truck, Waves } from "lucide-react";
 import { useStore } from "@/components/store-provider";
 import { MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
@@ -54,20 +56,62 @@ export default function ProductPage() {
           </div>
         </section>
         <section className="pb-details" aria-label="Choisir votre ceinture">
-          <div className="pb-reviews"><CustomerRating showCommunity /></div>
+          <div className="pb-reviews"><CustomerRating href="#avis-clients" showCommunity /></div>
           <h1>Ceinture Menstruelle Chauffante pour les règles douloureuses<br className="pb-title-break" /> Princess Bloom</h1>
           <div className="pb-price"><strong>{price.toFixed(2).replace(".", ",")} €</strong></div>
           <ul className="pb-features">{["Soulage efficacement les douleurs de règles", "Chaleur douce et réglable (5 niveaux)", "Massage relaxant (4 modes de vibration)", "Confortable, légère et discrète"].map(text => <li key={text}><Check />{text}</li>)}</ul>
           <button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}><ShoppingBag />Ajouter au panier<ArrowRight /></button>
           <div className="pb-payment"><strong><LockKeyhole /> Paiement sécurisé</strong><PaymentLogos /></div>
           <section className="pb-questions"><h2><Sparkles />Une question sur cette ceinture ?</h2><div className="pb-question-grid">{questions.map(({question, answer}, i) => <div key={question}><button aria-expanded={openQuestion === i} aria-controls={`answer-${i}`} onClick={() => setOpenQuestion(openQuestion === i ? null : i)}><CircleHelp />{question}</button>{openQuestion === i && <p id={`answer-${i}`}>{answer}</p>}</div>)}</div></section>
+          <section className="mt-5 rounded-2xl border border-[#781735]/10 bg-white/70 p-4 sm:p-5" aria-labelledby="product-description-title">
+            <h2 id="product-description-title" className="text-lg font-semibold text-[#54192a]">Description du produit</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#493238]">
+              La ceinture menstruelle chauffante Princess Bloom se porte autour du bas-ventre. Ajustez la sangle, puis choisissez le niveau de chaleur et le mode de vibration qui vous conviennent. Rechargeable par USB, elle s’utilise sans fil pour garder les mains libres.
+            </p>
+          </section>
+          <CustomerReviewCarousel />
           <Link className="pb-shipping" href="/livraison"><Truck /><span><strong>Livraison en 3 à 5 jours ouvrés</strong></span></Link>
         </section>
       </div>
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8" aria-labelledby="product-reviews-title">
-        <h2 id="product-reviews-title" className="mb-5 text-2xl font-semibold text-[#493238]">Avis clients</h2>
-        <CustomerReviews />
-      </section>
+      <div className="mx-auto mt-12 max-w-6xl space-y-14 pb-10 sm:mt-16 sm:space-y-20">
+        <section className="grid items-center overflow-hidden rounded-[2rem] border border-[#781735]/10 bg-white md:grid-cols-2" aria-labelledby="product-specifications-title">
+          <Image
+            src="/photos/product-specifications.webp"
+            alt="Ceinture chauffante Princess Bloom rose, vue de face avec sa sangle ajustable"
+            width={1100}
+            height={1100}
+            sizes="(max-width: 767px) 96vw, (max-width: 1200px) 48vw, 576px"
+            className="aspect-[4/3] w-full object-cover md:aspect-square"
+          />
+          <div className="p-6 sm:p-10">
+            <h2 id="product-specifications-title" className="text-2xl font-semibold text-[#54192a] sm:text-3xl">Caractéristiques de votre ceinture</h2>
+            <p className="mt-3 leading-relaxed text-[#493238]">Choisissez votre niveau de chaleur et votre mode de vibration. La sangle maintient la ceinture en place et vous garde les mains libres.</p>
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {[...product.features, "Recharge USB, utilisation sans fil"].map(feature => (
+                <li key={feature} className="flex items-center gap-2 rounded-xl bg-[#fff3f5] px-3 py-2.5 text-sm font-medium text-[#54192a]">
+                  <Check aria-hidden="true" className="size-4 shrink-0" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl" aria-labelledby="product-comparison-title">
+          <h2 id="product-comparison-title" className="mb-5 text-center text-2xl font-semibold text-[#54192a] sm:text-3xl">Comment Princess Bloom se compare</h2>
+          <ComparisonTable />
+        </section>
+
+        <section className="rounded-[2rem] bg-[#fbe6eb] px-6 py-9 text-center sm:px-10" aria-labelledby="product-final-title">
+          <h2 id="product-final-title" className="text-2xl font-semibold text-[#54192a] sm:text-3xl">Votre chaleur, à votre rythme</h2>
+          <p className="mx-auto mt-3 max-w-lg text-[#493238]">À la maison ou au bureau, ajustez la ceinture et profitez d’un moment de confort en gardant les mains libres.</p>
+          <div className="mx-auto mt-6 max-w-sm">
+            <button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}>
+              <ShoppingBag aria-hidden="true" />Ajouter au panier<ArrowRight aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+      </div>
       <div className="pb-sticky-cart"><div className="pb-sticky-summary"><ProductVisual /><span><strong>Ceinture Menstruelle Chauffante pour les règles douloureuses</strong><b>{price.toFixed(2).replace(".", ",")} €</b></span></div><button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}>Ajouter au panier<ArrowRight /></button></div>
     </main>
   );

@@ -2,15 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 
 export function CustomerRating({
+  href = "/avis",
   showCommunity = false,
   onClick,
 }: {
+  href?: string;
   showCommunity?: boolean;
   onClick?: () => void;
 }) {
   return (
     <Link
-      href="/avis"
+      href={href}
       onClick={onClick}
       className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#54192a] hover:underline"
     >
