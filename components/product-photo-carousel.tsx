@@ -1,12 +1,13 @@
 import Image from "next/image";
 
 const photos = [
-  { file: "img_5001.webp", alt: "Ceinture Princess Bloom portée assise avec un haut blanc" },
-  { file: "img_5019.webp", alt: "Ceinture Princess Bloom portée avec une tenue violette" },
-  { file: "img_5010.webp", alt: "Ceinture Princess Bloom portée avec un haut blanc et un legging noir" },
-  { file: "img_5022.webp", alt: "Ceinture Princess Bloom portée avec un pantalon ample noir" },
-  { file: "img_5013.webp", alt: "Ceinture Princess Bloom portée avec une tenue de sport noire" },
-  { file: "img_5025.webp", alt: "Ceinture Princess Bloom portée sous une veste noire" },
+  { file: "img_5001-coeur.webp", alt: "Ceinture Princess Bloom portée assise avec un haut blanc" },
+  { file: "img_5019-coeur.webp", alt: "Ceinture Princess Bloom portée avec une tenue violette" },
+  { file: "img_5010-coeur.webp", alt: "Ceinture Princess Bloom portée avec un haut blanc et un legging noir" },
+  { file: "autree3.webp", alt: "Ceinture Princess Bloom portée avec une tenue bordeaux", width: 424, height: 632 },
+  { file: "img_5022-coeur.webp", alt: "Ceinture Princess Bloom portée avec un pantalon ample noir" },
+  { file: "img_5013-coeur.webp", alt: "Ceinture Princess Bloom portée avec une tenue de sport noire" },
+  { file: "img_5025-coeur.webp", alt: "Ceinture Princess Bloom portée sous une veste noire" },
 ];
 
 export function ProductPhotoCarousel() {
@@ -24,10 +25,10 @@ export function ProductPhotoCarousel() {
                   <Image
                     src={`/photos/elles-portent/${photo.file}`}
                     alt={duplicate ? "" : photo.alt}
-                    width={720}
-                    height={960}
+                    width={photo.width ?? 720}
+                    height={photo.height ?? 960}
                     sizes="(max-width: 387px) 174px, (max-width: 524px) 45vw, 236px"
-                    className="block h-auto w-full rounded-2xl"
+                    className="block aspect-[3/4] w-full rounded-2xl object-contain"
                   />
                 </div>
               ))}
