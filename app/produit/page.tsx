@@ -55,7 +55,7 @@ export default function ProductPage() {
             <button type="button" className="pb-gallery-arrow" aria-label="Photo suivante" onClick={() => changeImage(1)}><ChevronRight /></button>
           </div>
         </section>
-        <section className="pb-details" aria-label="Choisir votre ceinture">
+        <section className="pb-details min-w-0" aria-label="Choisir votre ceinture">
           <div className="pb-reviews"><CustomerRating href="#avis-clients" showCommunity /></div>
           <h1>Ceinture Menstruelle Chauffante pour les règles douloureuses<br className="pb-title-break" /> Princess Bloom</h1>
           <div className="pb-price"><strong>{price.toFixed(2).replace(".", ",")} €</strong></div>
@@ -63,13 +63,32 @@ export default function ProductPage() {
           <button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}><ShoppingBag />Ajouter au panier<ArrowRight /></button>
           <div className="pb-payment"><strong><LockKeyhole /> Paiement sécurisé</strong><PaymentLogos /></div>
           <section className="pb-questions"><h2><Sparkles />Une question sur cette ceinture ?</h2><div className="pb-question-grid">{questions.map(({question, answer}, i) => <div key={question}><button aria-expanded={openQuestion === i} aria-controls={`answer-${i}`} onClick={() => setOpenQuestion(openQuestion === i ? null : i)}><CircleHelp />{question}</button>{openQuestion === i && <p id={`answer-${i}`}>{answer}</p>}</div>)}</div></section>
+          <CustomerReviewCarousel />
+          <section className="mt-5 rounded-[1.75rem] border border-[#781735]/10 bg-[#fff3f5] p-4 sm:p-5" aria-labelledby="customer-video-title">
+            <h2 id="customer-video-title" className="text-xl font-semibold text-[#54192a]">Retours de nos clientes</h2>
+            <p className="mb-4 mt-2 text-sm leading-relaxed text-[#493238]">
+              Je vous ai mis quelques messages de clientes qui ont acheté la ceinture Princess Bloom. Il y en a d’autres, mais la vidéo serait trop longue si je les mettais tous. Bonne écoute !
+            </p>
+            <video
+              aria-labelledby="customer-video-title"
+              className="aspect-video h-auto w-full rounded-2xl bg-[#fbe6eb]"
+              width={1280}
+              height={720}
+              poster="/videos/retours-clientes.webp"
+              controls
+              preload="none"
+              playsInline
+            >
+              <source src="/videos/retours-clientes.v2.mp4" type="video/mp4" />
+              <a href="/videos/retours-clientes.v2.mp4">Télécharger la vidéo des retours clientes</a>
+            </video>
+          </section>
           <section className="mt-5 rounded-2xl border border-[#781735]/10 bg-white/70 p-4 sm:p-5" aria-labelledby="product-description-title">
             <h2 id="product-description-title" className="text-lg font-semibold text-[#54192a]">Description du produit</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#493238]">
               La ceinture menstruelle chauffante Princess Bloom se porte autour du bas-ventre. Ajustez la sangle, puis choisissez le niveau de chaleur et le mode de vibration qui vous conviennent. Rechargeable par USB, elle s’utilise sans fil pour garder les mains libres.
             </p>
           </section>
-          <CustomerReviewCarousel />
           <Link className="pb-shipping" href="/livraison"><Truck /><span><strong>Livraison en 3 à 5 jours ouvrés</strong></span></Link>
         </section>
       </div>

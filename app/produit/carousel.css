@@ -30,3 +30,16 @@
 .pb-gallery .pb-bestseller { display: inline-flex; padding: 5px 12px; border-radius: 999px; background: #f3e7db; color: #79575d; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
 .pb-gallery .pb-thumbnails button { border: 0; background: transparent; box-shadow: none; }
 .pb-gallery .pb-thumbnails button.is-active { outline: 2px solid #98364b; outline-offset: 3px; }
+
+.pb-review-track { display: flex; width: max-content; animation: pbReviewLoop 150s linear infinite; }
+.pb-review-group { display: flex; flex: none; width: max-content; }
+.pb-review-item { flex: none; width: clamp(230px, 72vw, 310px); padding-inline-end: 12px; }
+@keyframes pbReviewLoop {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-review-track { display: block; width: 100%; animation: none; }
+  .pb-review-group { display: grid; width: 100%; gap: 12px; }
+  .pb-review-group[aria-hidden="true"], .pb-review-item[aria-hidden="true"] { display: none; }
+  .pb-review-item { width: auto; padding-inline-end: 0; }
+}
