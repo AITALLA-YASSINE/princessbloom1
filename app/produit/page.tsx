@@ -62,7 +62,22 @@ export default function ProductPage() {
           <div className="pb-price"><strong>{price.toFixed(2).replace(".", ",")} €</strong></div>
           <ul className="pb-features">{["Soulage efficacement les douleurs de règles", "Chaleur douce et réglable (5 niveaux)", "Massage relaxant (4 modes de vibration)", "Confortable, légère et discrète"].map(text => <li key={text}><Check />{text}</li>)}</ul>
           <button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}><ShoppingBag />Ajouter au panier<ArrowRight /></button>
-          <div className="pb-payment"><strong><LockKeyhole /> Paiement sécurisé</strong><PaymentLogos /></div>
+          <div className="mb-5 mt-3 rounded-2xl border border-[#781735]/20 bg-white p-3 sm:p-4">
+            <div className="grid gap-3 min-[400px]:grid-cols-[minmax(0,1fr)_auto] min-[400px]:items-center">
+              <Link href="/livraison" className="flex items-start gap-3 rounded-xl bg-[#fbe6eb] p-3 text-[#54192a] hover:bg-[#f7d8e2]">
+                <Truck aria-hidden="true" className="mt-0.5 size-6 shrink-0" />
+                <span>
+                  <strong className="block text-base font-bold">Livraison gratuite</strong>
+                  <span className="mt-1 block text-sm leading-5">Colis expédié le jour de la commande</span>
+                  <span className="block text-sm font-semibold leading-5">Livraison en 3 à 5 jours ouvrés</span>
+                </span>
+              </Link>
+              <strong className="flex items-center gap-2 text-sm text-[#54192a]">
+                <LockKeyhole aria-hidden="true" className="size-5 shrink-0" /> Paiement sécurisé
+              </strong>
+            </div>
+            <PaymentLogos />
+          </div>
           <section className="pb-questions"><h2><Sparkles />Une question sur cette ceinture ?</h2><div className="pb-question-grid">{questions.map(({question, answer}, i) => <div key={question}><button aria-expanded={openQuestion === i} aria-controls={`answer-${i}`} onClick={() => setOpenQuestion(openQuestion === i ? null : i)}><CircleHelp />{question}</button>{openQuestion === i && <p id={`answer-${i}`}>{answer}</p>}</div>)}</div></section>
           <CustomerReviewCarousel />
           <section className="mt-5 rounded-[1.75rem] border border-[#781735]/10 bg-[#fff3f5] p-4 sm:p-5" aria-labelledby="customer-video-title">
@@ -90,7 +105,6 @@ export default function ProductPage() {
               La ceinture menstruelle chauffante Princess Bloom se porte autour du bas-ventre. Ajustez la sangle, puis choisissez le niveau de chaleur et le mode de vibration qui vous conviennent. Rechargeable par USB, elle s’utilise sans fil pour garder les mains libres.
             </p>
           </section>
-          <Link className="pb-shipping" href="/livraison"><Truck /><span><strong>Livraison en 3 à 5 jours ouvrés</strong></span></Link>
         </section>
       </div>
       <div className="mx-auto mt-12 max-w-6xl space-y-14 pb-10 sm:mt-16 sm:space-y-20">
