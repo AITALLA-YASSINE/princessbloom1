@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { CustomerRating } from "@/components/customer-rating";
+import { CustomerReviews } from "@/components/customer-reviews";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Armchair, ArrowDown, ArrowLeft, ArrowRight, BatteryCharging, Briefcase, Check, CircleOff, Crown, Droplets, EyeOff, Feather, Flame, Flower2, Footprints, Hand, Heart, HeartHandshake, LockKeyhole, Mail, Menu, MessageCircle, Minus, MoveHorizontal, Pill, Play, Plus, RotateCcw, ShieldCheck, ShoppingBag, SlidersHorizontal, ThermometerSun, Timer, Truck, Waves, X, ZoomIn } from "lucide-react";
@@ -215,7 +217,15 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
       <section id="accueil-contenu" className={s.hero} aria-labelledby="home-title">
         <picture className={s.heroPicture}><source media="(max-width: 650px)" srcSet="/photos/home-hero-mobile-v3.webp" /><Image src="/photos/home-hero-desktop-v3.webp" alt="Femme détendue sur un canapé rose, portant la véritable ceinture Princess Bloom à sangle rose" fill sizes="100vw" preload /></picture>
         <div className={s.heroShade} />
-        <div className={s.heroCopy}><Crown className={s.crown} aria-hidden="true" strokeWidth={1.1} /><h1 id="home-title">Soulager la <em>douleur</em><span>de vos règles</span></h1><div className={s.heartRule} aria-hidden="true"><span /><Heart /><span /></div><p>Découvrez la Ceinture Menstruelle Chauffante pour les règles douloureuses pensée pour vous accompagner sans rien interrompre.</p><Link href="/produit" className={s.primary}>Découvrir ma ceinture <ArrowRight /></Link><Link href="/comment-ca-marche" className={s.heroSecondary}>Comment ça fonctionne ? <ArrowRight size={15} /></Link></div>
+        <div className={s.heroCopy}>
+          <Crown className={s.crown} aria-hidden="true" strokeWidth={1.1} />
+          <h1 id="home-title">Soulager la <em>douleur</em><span>de vos règles</span></h1>
+          <div className={s.heartRule} aria-hidden="true"><span /><Heart /><span /></div>
+          <p>Découvrez la Ceinture Menstruelle Chauffante pour les règles douloureuses pensée pour vous accompagner sans rien interrompre.</p>
+          <Link href="/produit" className={s.primary}>Découvrir ma ceinture <ArrowRight /></Link>
+          <div className="mt-3"><CustomerRating showCommunity /></div>
+          <Link href="/comment-ca-marche" className={s.heroSecondary}>Comment ça fonctionne ? <ArrowRight size={15} /></Link>
+        </div>
         <a href="#rituel" className={s.heroScroll} aria-label="Découvrir le rituel Princess Bloom"><ArrowDown size={15} /><span>Un moment pour vous</span></a>
       </section>
       <div className={s.heroBottom}>
@@ -261,6 +271,11 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
     <section className={`${s.section} ${s.story}`} aria-labelledby="story-title"><div className={s.storyPhoto}><Image src="/photos/home-campaign-product-v2.webp" alt="La véritable ceinture Princess Bloom sur un satin rose, entourée de roses délicates" fill sizes="(max-width: 850px) 92vw, 45vw" /></div><div><span className={s.eyebrow}>Notre histoire, votre douceur</span><h2 id="story-title">Princess Bloom,<br />une douceur pensée<br /><em>pour vous.</em></h2><p>Placer le confort féminin au centre. Faire une place aux pauses, même dans les journées bien remplies. C’est l’esprit Princess Bloom.</p><p>Nous privilégions un accessoire pratique, un design agréable et une expérience transparente. De la douceur, de la confiance et la liberté de prendre soin de soi, à son rythme.</p><Link href="/histoire" className={s.secondary}>Découvrir notre histoire <ArrowRight size={17} /></Link></div></section>
 
     <section className={`${s.section} ${s.faqSection}`} aria-labelledby="faq-title"><div><span className={s.eyebrow}>On prend le temps de vous répondre</span><h2 id="faq-title">Toutes vos questions,<br />nos <em>réponses.</em></h2><p>Un doute ? Notre équipe est à votre écoute.</p><Link href="/contact" className={s.textLink}>Nous contacter <ArrowRight size={16} /></Link></div><div className={s.faqList}>{faq.map(([question, answer], i) => <details key={question}><summary><span><small>{String(i + 1).padStart(2, "0")}</small>{question}</span><Plus size={18} /></summary><div><p>{answer}</p>{i === 8 && <Link href="/suivi">Suivre ma commande →</Link>}{i === 9 && <Link href="/retours">Consulter les conditions de retour →</Link>}</div></details>)}</div></section>
+
+    <section className={s.section} aria-labelledby="reviews-title">
+      <div className={s.sectionHeading}><h2 id="reviews-title">Avis <em>clients</em></h2></div>
+      <CustomerReviews />
+    </section>
 
     <section className={s.lastCta} aria-labelledby="last-title"><div className={s.lastPhoto}><Image src="/photos/product-hero-square.webp" alt="Ceinture Princess Bloom rose sur satin avec des fleurs délicates" fill sizes="(max-width: 650px) 100vw, 50vw" /></div><div className={s.lastCopy}><Crown strokeWidth={1} /><span className={s.eyebrow}>Votre prochain moment pour vous</span><h2 id="last-title">Une douceur<br />qui prend soin<br /><em>de vous</em> ♡</h2><p>Accordez-vous un moment de confort, à votre rythme.</p><strong>{money(price)}</strong><Link href="/produit" className={s.primary}>Je découvre ma ceinture <ArrowRight /></Link><small><LockKeyhole size={13} />Paiement sécurisé<span>·</span>Livraison offerte</small></div></section>
 

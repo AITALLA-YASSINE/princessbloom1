@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
+import { CustomerRating } from "@/components/customer-rating";
+import { CustomerReviews } from "@/components/customer-reviews";
 import { useStore } from "@/components/store-provider";
 
 import { getShopifyCheckoutUrl, MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
@@ -14,6 +16,7 @@ export default function CartPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="text-4xl text-[#493238]">Votre panier</h1>
+      <div className="mt-3"><CustomerRating /></div>
 
       {cart.length === 0 ? (
         <div className="mt-8 rounded-[2rem] border border-dashed border-[#493238]/20 bg-[#f5ece9] p-10 text-center">
@@ -91,6 +94,10 @@ export default function CartPage() {
           </aside>
         </div>
       )}
+      <section className="mt-10" aria-labelledby="cart-reviews-title">
+        <h2 id="cart-reviews-title" className="mb-5 text-2xl font-semibold text-[#493238]">Avis clients</h2>
+        <CustomerReviews />
+      </section>
     </main>
   );
 }

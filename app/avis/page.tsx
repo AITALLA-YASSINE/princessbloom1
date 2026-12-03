@@ -1,5 +1,4 @@
-import { Star } from "lucide-react";
-import { testimonials } from "@/lib/site-data";
+import { CustomerReviews } from "@/components/customer-reviews";
 
 export default function ReviewsPage() {
   return (
@@ -9,22 +8,7 @@ export default function ReviewsPage() {
         <h1 className="mt-4 text-4xl font-semibold text-[#493238]">Avis sur la ceinture Princess Bloom</h1>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {testimonials.map((review) => (
-          <article key={review.name} className="rounded-[1.75rem] border border-[#493238]/10 bg-[#fffaf8] p-6">
-            <div className="flex items-center gap-1 text-[#d4a026]">
-              {Array.from({ length: review.rating }).map((_, index) => (
-                <Star key={index} className="h-4 w-4 fill-current" />
-              ))}
-            </div>
-            <p className="mt-4 text-sm leading-7 text-[#493238]/75">“{review.quote}”</p>
-            <div className="mt-6 border-t border-[#493238]/10 pt-4">
-              <p className="font-semibold text-[#493238]">{review.name}</p>
-              <p className="text-sm text-[#493238]/60">{review.title}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+      <CustomerReviews />
     </main>
   );
 }

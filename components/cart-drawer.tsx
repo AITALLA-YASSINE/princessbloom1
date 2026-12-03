@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { ArrowRight, Check, LockKeyhole, Minus, Plus, ShoppingBag, Trash2, Truck, X } from "lucide-react";
 import { useStore } from "@/components/store-provider";
+import { CustomerRating } from "@/components/customer-rating";
 import { getShopifyCheckoutUrl, MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
 import "./cart-drawer.css";
 
@@ -52,6 +53,7 @@ export function CartDrawer() {
           </> : <div className="cart-drawer-empty"><ShoppingBag /><p>Votre panier est vide.</p><span>Un peu de douceur vous attend.</span></div>}
         </div>
         <footer className="cart-drawer-footer">
+          <div className="mb-3 text-center"><CustomerRating onClick={closeCartDrawer} /></div>
           {cart.length > 0 && <>
 
             <div className="cart-drawer-summary-line"><span>Sous-total</span><span aria-live="polite">{euros(subtotal)}</span></div>

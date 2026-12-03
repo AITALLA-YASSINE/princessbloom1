@@ -3,6 +3,8 @@
 import { useState } from "react";
 import "./carousel.css";
 import Link from "next/link";
+import { CustomerRating } from "@/components/customer-rating";
+import { CustomerReviews } from "@/components/customer-reviews";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleHelp, Feather, Flower2, LockKeyhole, ShoppingBag, Sparkles, Truck, Waves } from "lucide-react";
 import { useStore } from "@/components/store-provider";
 import { MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
@@ -52,7 +54,7 @@ export default function ProductPage() {
           </div>
         </section>
         <section className="pb-details" aria-label="Choisir votre ceinture">
-          <div className="pb-reviews"><Link href="/avis" className="pb-rating">Voir les avis clients</Link></div>
+          <div className="pb-reviews"><CustomerRating showCommunity /></div>
           <h1>Ceinture Menstruelle Chauffante pour les règles douloureuses<br className="pb-title-break" /> Princess Bloom</h1>
           <div className="pb-price"><strong>{price.toFixed(2).replace(".", ",")} €</strong></div>
           <ul className="pb-features">{["Soulage efficacement les douleurs de règles", "Chaleur douce et réglable (5 niveaux)", "Massage relaxant (4 modes de vibration)", "Confortable, légère et discrète"].map(text => <li key={text}><Check />{text}</li>)}</ul>
@@ -62,6 +64,10 @@ export default function ProductPage() {
           <Link className="pb-shipping" href="/livraison"><Truck /><span><strong>Livraison en 3 à 5 jours ouvrés</strong></span></Link>
         </section>
       </div>
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8" aria-labelledby="product-reviews-title">
+        <h2 id="product-reviews-title" className="mb-5 text-2xl font-semibold text-[#493238]">Avis clients</h2>
+        <CustomerReviews />
+      </section>
       <div className="pb-sticky-cart"><div className="pb-sticky-summary"><ProductVisual /><span><strong>Ceinture Menstruelle Chauffante pour les règles douloureuses</strong><b>{price.toFixed(2).replace(".", ",")} €</b></span></div><button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}>Ajouter au panier<ArrowRight /></button></div>
     </main>
   );
