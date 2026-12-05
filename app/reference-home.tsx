@@ -7,7 +7,8 @@ import { CustomerRating } from "@/components/customer-rating";
 import { CustomerReviews } from "@/components/customer-reviews";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, Check, Crown, EyeOff, Flower2, Heart, HeartHandshake, LockKeyhole, Mail, Menu, MessageCircle, Minus, MoveHorizontal, Play, Plus, RotateCcw, ShoppingBag, SlidersHorizontal, ThermometerSun, Timer, Truck, Waves, X, ZoomIn } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Check, Crown, EyeOff, Flower2, Heart, HeartHandshake, LockKeyhole, Mail, Menu, MessageCircle, Minus, MoveHorizontal, Plus, RotateCcw, ShoppingBag, SlidersHorizontal, ThermometerSun, Timer, Truck, Waves, X, ZoomIn } from "lucide-react";
+import { ProductDemoVideo } from "@/components/product-demo-video";
 import { useStore } from "@/components/store-provider";
 import { PaymentLogos } from "@/components/payment-logos";
 import { product } from "@/lib/site-data";
@@ -33,7 +34,6 @@ const s = {
   desktopBreak: "pbh-desktopBreak",
   education: "pbh-education",
   educationCards: "pbh-educationCards",
-  educationFoot: "pbh-educationFoot",
   eyebrow: "pbh-eyebrow",
   faqList: "pbh-faqList",
   faqSection: "pbh-faqSection",
@@ -72,7 +72,6 @@ const s = {
   newsletter: "pbh-newsletter",
   photoCaption: "pbh-photoCaption",
   photoLabel: "pbh-photoLabel",
-  playIcon: "pbh-playIcon",
   priceLine: "pbh-priceLine",
   primary: "pbh-primary",
   productArrow: "pbh-productArrow",
@@ -96,13 +95,6 @@ const s = {
   storyPhoto: "pbh-storyPhoto",
   textLink: "pbh-textLink",
   thumbnails: "pbh-thumbnails",
-  videoCaption: "pbh-videoCaption",
-  videoCard: "pbh-videoCard",
-  videoGrid: "pbh-videoGrid",
-  videoPoster: "pbh-videoPoster",
-  videoSection: "pbh-videoSection",
-  videoStatus: "pbh-videoStatus",
-  videoVeil: "pbh-videoVeil",
   zoomButton: "pbh-zoomButton",
   zoomDialog: "pbh-zoomDialog",
 };
@@ -143,10 +135,6 @@ const steps = [
 ];
 
 // Set src to a real video URL when the corresponding film becomes available.
-function VideoSlot({ number, title, poster, src }: { number: number; title: string; poster: string; src?: string }) {
-  return <article className={s.videoCard}>{src ? <video controls preload="metadata" poster={poster} aria-label={title}><source src={src} />Votre navigateur ne prend pas en charge la lecture vidéo.</video> : <div className={s.videoPoster}><Image src={poster} alt="" fill sizes="(max-width: 650px) 80vw, 32vw" /><div className={s.videoVeil} /><span className={s.playIcon} aria-hidden="true"><Play /></span><span className={s.videoStatus}>VIDÉO {number} — À INTÉGRER</span></div>}<div className={s.videoCaption}><span>0{number}</span><h3>{title}</h3></div></article>;
-}
-
 export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
   const pathname = usePathname();
   const { itemCount, addToCart, cart, openCartDrawer } = useStore();
@@ -203,10 +191,9 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
       <div className={s.sectionHeading}><span className={s.eyebrow}>Se comprendre. Prendre soin de soi.</span><h2 id="education-title">Vos règles ne devraient pas décider<br className={s.desktopBreak} /> du rythme de vos <em>journées.</em></h2><p>Comprendre son corps, c’est aussi apprendre à mieux prendre soin de soi.</p></div>
       <div className={s.educationCards}>
         <article><span className={s.cardNumber}>01</span><Heart strokeWidth={1.2} /><h3>Comprendre les crampes</h3><p>Pendant les règles, l’utérus se contracte pour évacuer sa muqueuse. Ces contractions peuvent provoquer des crampes.</p></article>
-        <article><span className={s.cardNumber}>02</span><ThermometerSun strokeWidth={1.2} /><h3>Rechercher la chaleur</h3><p>Une chaleur douce sur le ventre peut aider à soulager l’inconfort. Choisissez une température agréable et adaptée.</p></article>
+        <article><span className={s.cardNumber}>02</span><ThermometerSun strokeWidth={1.2} /><h3>Pourquoi la chaleur aide</h3><p>Appliquée sur le bas du ventre, une chaleur douce peut aider à détendre les muscles autour de la zone douloureuse. Cette détente peut rendre les crampes moins douloureuses pendant les règles.</p></article>
         <article><span className={s.cardNumber}>03</span><Waves strokeWidth={1.2} /><h3>S’accorder une pause</h3><p>Les vibrations de la ceinture sont proposées comme une sensation de massage et de détente. Le confort ressenti varie d’une personne à l’autre.</p></article>
       </div>
-      <div className={s.educationFoot}><a href="https://www.ameli.fr/assure/sante/themes/regles-douloureuses/que-faire-quand-consulter" target="_blank" rel="noopener noreferrer">En savoir plus avec l’Assurance Maladie <ArrowRight size={15} /></a></div>
     </section>
 
     <section className={`${s.section} ${s.productSection}`} id="rituel" aria-labelledby="rituel-title">
@@ -224,7 +211,7 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
 
     <section className={`${s.section} ${s.steps}`} aria-labelledby="steps-title"><div className={s.sectionHeading}><span className={s.eyebrow}>Un rituel tout simple</span><h2 id="steps-title">Votre moment de douceur<br />en <em>3 étapes.</em></h2></div><div className={s.stepGrid}>{steps.map(({ src, icon: Icon, title, text }, i) => <article key={title}><div className={s.stepPhoto}><Image src={src} alt={title} fill sizes="(max-width: 650px) 92vw, 30vw" /><span>0{i + 1}</span></div><h3><Icon size={19} />{title}</h3><p>{text}</p></article>)}</div><p className={s.safetyNote}>Commencez par une chaleur douce. Respectez la notice du fabricant et interrompez l’utilisation en cas d’inconfort. <Link href="/comment-ca-marche">Découvrir le fonctionnement <ArrowRight size={14} /></Link></p></section>
 
-    <section className={s.videoSection} aria-labelledby="videos-title"><div className={s.section}><div className={s.sectionHeading}><span className={s.eyebrow}>À découvrir prochainement</span><h2 id="videos-title">Princess Bloom,<br />en <em>mouvement.</em></h2><p>Les présentations et démonstrations vidéo seront bientôt à retrouver ici.</p></div><div className={s.videoGrid}><VideoSlot number={1} title="Découvrez Princess Bloom" poster="/photos/product-hero-square.webp" /><VideoSlot number={2} title="Comment utiliser votre ceinture ?" poster="/photos/lifestyle-worn-closeup.webp" /><VideoSlot number={3} title="Un moment de douceur au quotidien" poster="/photos/lifestyle-reading.webp" /></div></div></section>
+    <div className={s.section}><ProductDemoVideo showProductLink /></div>
 
     <section className={`${s.section} ${s.comparison} pbh-referenceCompareSection`} aria-labelledby="comparison-title"><div className={s.sectionHeading}><h2 id="comparison-title">Pourquoi continuer<br />avec les <em>solutions classiques ?</em></h2><Heart className="pbh-referenceCompareHeart" aria-hidden="true" /></div><ComparisonTable /></section>
 
@@ -247,7 +234,15 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
       </section>
     )}
 
-    <footer className={s.footer}><div className={s.footerTop}><div className={s.footerBrand}><Image src="/massseur/logovrai.png" alt="Princess Bloom" width={1928} height={815} sizes="180px" /><p>Votre douceur, votre liberté.</p><Heart strokeWidth={1.1} /></div><div><h2>Découvrir</h2>{navigation.slice(1, 4).map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}<Link href="/avis">Avis clients</Link></div><div><h2>À votre écoute</h2>{[["/faq", "FAQ"], ["/contact", "Contact"], ["/suivi", "Suivi de commande"], ["/livraison", "Livraison"], ["/retours", "Retours"]].map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}</div><div><h2>En confiance</h2>{[["/mentions-legales", "Mentions légales"], ["/conditions-generales", "Conditions générales"], ["/confidentialite", "Confidentialité"], ["/cookies", "Cookies"]].map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}</div></div><PaymentLogos /><div className={s.footerBottom}><span>© Princess Bloom</span><span><LockKeyhole size={13} />Un moment de confiance, de douceur et de liberté.</span><a href="#home-title">Retour en haut ↑</a></div></footer>
+    <footer className={s.footer}><div className={s.footerTop}><div className={s.footerBrand}><Image src="/massseur/logovrai.png" alt="Princess Bloom" width={1928} height={815} sizes="180px" /><p>Votre douceur, votre liberté.</p><Heart strokeWidth={1.1} /></div><div><h2>Découvrir</h2>{navigation.slice(1, 4).map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}<Link href="/avis">Avis clients</Link></div>
+      <div>
+        <h2>À votre écoute</h2>
+        {[["/faq", "FAQ"], ["/contact", "Contact"], ["/suivi", "Suivi de commande"], ["/livraison", "Livraison"], ["/retours", "Retours"]].map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}
+        <a href="https://wa.me/33756903853" className="pbh-whatsappLink">
+          <Image src="/brand/whatsapp.svg" alt="" width={16} height={16} />
+          SAV sur WhatsApp
+        </a>
+      </div><div><h2>En confiance</h2>{[["/mentions-legales", "Mentions légales"], ["/conditions-generales", "Conditions générales"], ["/confidentialite", "Confidentialité"], ["/cookies", "Cookies"]].map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}</div></div><PaymentLogos /><div className={s.footerBottom}><span>© Princess Bloom</span><span><LockKeyhole size={13} />Un moment de confiance, de douceur et de liberté.</span><a href="#home-title">Retour en haut ↑</a></div></footer>
 
     <dialog ref={zoomRef} className={s.zoomDialog} aria-label="Photo agrandie du produit" onClick={event => { if (event.target === event.currentTarget) zoomRef.current?.close(); }}><div><button type="button" autoFocus onClick={() => zoomRef.current?.close()} aria-label="Fermer la photo agrandie"><X /></button><Image src={gallery[activePhoto].src} alt={gallery[activePhoto].alt} width={1536} height={1536} sizes="90vw" /></div></dialog>
   </main>;

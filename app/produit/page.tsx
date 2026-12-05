@@ -13,6 +13,7 @@ import { MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
 import { product } from "@/lib/site-data";
 import { PaymentLogos } from "@/components/payment-logos";
 import { ProductPhotoCarousel } from "@/components/product-photo-carousel";
+import { ProductDemoVideo } from "@/components/product-demo-video";
 
 const views = ["La ceinture Princess Bloom sur un satin rose", "La sangle ajustable et sa boucle", "Comparaison bouillotte et ceinture Princess Bloom", "La ceinture portée au quotidien", "La ceinture pendant un moment de lecture"];
 const productParts = [
@@ -20,14 +21,39 @@ const productParts = [
   { title: "Réglage de la sangle", description: "Faites coulisser l’ajusteur pour adapter la longueur à votre taille.", left: "25%", top: "15%" },
   { title: "Boutons et écran", description: "Choisissez parmi 5 niveaux de chaleur et 4 modes de vibration.", left: "28%", top: "41%" },
   { title: "Zone chauffante", description: "La chaleur est diffusée au niveau du bas-ventre.", left: "53%", top: "64%" },
-  { title: "Face intérieure textile", description: "La face textile grise se place contre le ventre.", left: "53%", top: "82%" },
+  { title: "Face intérieure textile", description: "Le revêtement en velours est orienté vers le corps, par-dessus un vêtement fin.", left: "53%", top: "82%" },
+];
+
+const heatSettings = "5 niveaux de chaleur de 32 à 65 °C";
+const batteryLife = "Environ 3 h selon le niveau de chaleur et l’utilisation des vibrations";
+const highlights = [
+  ["Chaleur réglable", `${heatSettings}.`],
+  ["Vibrations en option", "Activez-les indépendamment de la chaleur."],
+  ["Sans fil", "Batterie rechargeable de 1 800 mAh, pour environ 3 heures d’utilisation selon les réglages."],
+  ["Format léger", "Environ 142 g et 2,5 cm d’épaisseur pour la porter sous un pull ou une chemise ample."],
+  ["Sangle ajustable", "Réglez la longueur de la ceinture pour l’adapter à votre tour de taille."],
+  ["Contact doux", "Revêtement en velours sur la face tournée vers le corps."],
+];
+const specifications = [
+  ["Contenu", "Ceinture chauffante, câble USB-C et notice illustrée (en anglais)"],
+  ["Chaleur", heatSettings],
+  ["Sangle", "Ajustable selon le tour de taille"],
+  ["Massage", "Vibrations"],
+  ["Batterie", "1 800 mAh"],
+  ["Autonomie annoncée", batteryLife],
+  ["Recharge", "Environ 2 h, USB-C, 5 V / 5 W"],
+  ["Matériaux", "Boîtier ABS et revêtement en velours"],
+  ["Dimensions du boîtier", "18,5 × 8 × 2,5 cm"],
+  ["Poids", "Environ 142 g"],
+  ["Coloris", "Rose"],
 ];
 
 const questions = [
-  { question: "Elle chauffe jusqu’à combien ?", answer: "La chaleur se règle sur 5 niveaux. Consultez la notice pour les températures exactes et commencez toujours par le niveau le plus doux." },
-  { question: "Est-ce sans fil ?", answer: "Oui, la ceinture s’utilise sans fil après recharge avec son câble USB." },
-  { question: "Est-ce confortable à porter ?", answer: "Sa sangle ajustable permet de l’adapter à votre taille. Légère et discrète, elle accompagne vos mouvements au quotidien." },
-  { question: "Comment la nettoyer ?", answer: "Éteignez et débranchez la ceinture, puis nettoyez-la avec un chiffon légèrement humide. Ne la plongez pas dans l’eau." },
+  { question: "Peut-on la porter discrètement au bureau ?", answer: "Son format léger et peu épais permet de la porter sous un pull ou une chemise ample." },
+  { question: "Combien de temps dure la batterie ?", answer: `${batteryLife}.` },
+  { question: "Peut-on la placer sur le bas du dos ?", answer: "Oui, tournez la ceinture pour placer le boîtier sur le bas du dos." },
+  { question: "Peut-on utiliser la chaleur sans les vibrations ?", answer: "Oui, les deux fonctions sont indépendantes." },
+  { question: "Comment l’entretenir ?", answer: "Éteignez-la, laissez-la refroidir et nettoyez le boîtier avec un chiffon légèrement humide. Ne l’immergez jamais." },
 ];
 function ProductVisual({ view = 0, className = "" }: { view?: number; className?: string }) {
   return <div role="img" aria-label={views[view] ?? "Pochette, câble USB et poche de gel roses"} className={`pb-visual pb-view-${view} ${className}`} />;
@@ -49,7 +75,6 @@ export default function ProductPage() {
     <main className="pb-product">
       <div className="pb-product-inner">
         <section className="pb-gallery" aria-label="Photos du produit" aria-roledescription="carrousel" onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); changeImage(event.key === "ArrowRight" ? 1 : -1); } }}>
-          <div className="pb-gallery-label"><span className="pb-bestseller">Best-seller</span></div>
           <div className="pb-hero-row">
             <div className={`pb-hero pb-hero-view-${activeImage}`}><ProductVisual key={activeImage} view={activeImage} /></div>
             <div className="pb-benefit-icons">
@@ -68,7 +93,7 @@ export default function ProductPage() {
           <div className="pb-reviews"><CustomerRating href="#avis-clients" showCommunity /></div>
           <h1>Ceinture Menstruelle Chauffante pour les règles douloureuses<br className="pb-title-break" /> Princess Bloom</h1>
           <div className="pb-price"><strong>{price.toFixed(2).replace(".", ",")} €</strong></div>
-          <ul className="pb-features">{["Soulage efficacement les douleurs de règles", "Chaleur douce et réglable (5 niveaux)", "Massage relaxant (4 modes de vibration)", "Confortable, légère et discrète"].map(text => <li key={text}><Check />{text}</li>)}</ul>
+          <ul className="pb-features">{["Soulage efficacement les douleurs de règles", heatSettings, "Massage relaxant (4 modes de vibration)", "Confortable, légère et discrète", "Sangle ajustable selon le tour de taille"].map(text => <li key={text}><Check />{text}</li>)}</ul>
           <button type="button" className="pb-add" onClick={handleAddToCart} disabled={!canAdd}><ShoppingBag />Ajouter au panier<ArrowRight /></button>
           <div className="mb-5 mt-3 rounded-2xl border border-[#781735]/20 bg-white p-3 sm:p-4">
             <div className="grid gap-3 min-[400px]:grid-cols-[minmax(0,1fr)_auto] min-[400px]:items-center">
@@ -86,7 +111,6 @@ export default function ProductPage() {
             </div>
             <PaymentLogos />
           </div>
-          <section className="pb-questions"><h2><Sparkles />Une question sur cette ceinture ?</h2><div className="pb-question-grid">{questions.map(({question, answer}, i) => <div key={question}><button aria-expanded={openQuestion === i} aria-controls={`answer-${i}`} onClick={() => setOpenQuestion(openQuestion === i ? null : i)}><CircleHelp />{question}</button>{openQuestion === i && <p id={`answer-${i}`}>{answer}</p>}</div>)}</div></section>
           <CustomerReviewCarousel />
           <section className="mt-5 rounded-[1.75rem] border border-[#781735]/10 bg-[#fff3f5] p-4 sm:p-5" aria-labelledby="customer-video-title">
             <h2 id="customer-video-title" className="text-xl font-semibold text-[#54192a]">Retours de nos clientes</h2>
@@ -109,13 +133,15 @@ export default function ProductPage() {
           </section>
           <section className="mt-5 rounded-2xl border border-[#781735]/10 bg-white/70 p-4 sm:p-5" aria-labelledby="product-description-title">
             <h2 id="product-description-title" className="text-lg font-semibold text-[#54192a]">Description du produit</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#493238]">
-              La ceinture menstruelle chauffante Princess Bloom se porte autour du bas-ventre. Ajustez la sangle, puis choisissez le niveau de chaleur et le mode de vibration qui vous conviennent. Rechargeable par USB, elle s’utilise sans fil pour garder les mains libres.
-            </p>
+            <h3 className="mt-3 text-base font-semibold text-[#54192a]">Les points forts</h3>
+            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#493238]">
+              {highlights.map(([label, detail]) => <li key={label}><strong>{label}.</strong> {detail}</li>)}
+            </ul>
           </section>
         </section>
       </div>
       <div className="mx-auto mt-12 max-w-6xl space-y-14 pb-10 sm:mt-16 sm:space-y-20">
+        <ProductDemoVideo />
         <ProductPhotoCarousel />
         <section className="overflow-hidden rounded-[2rem] border border-[#781735]/10 bg-white" aria-labelledby="product-specifications-title">
           <h2 id="product-specifications-title" className="px-5 pb-4 pt-6 text-center text-2xl font-semibold text-[#54192a] sm:pb-6 sm:pt-8 sm:text-3xl">
@@ -154,8 +180,52 @@ export default function ProductPage() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 text-sm text-[#493238]">Minuteur 15 ou 30 minutes · Recharge USB · Utilisation sans fil</p>
+              <p className="mt-4 text-sm text-[#493238]">Minuteur de 15 ou 30 minutes</p>
             </div>
+          </div>
+          <dl className="mx-4 mb-6 grid gap-px overflow-hidden rounded-xl border border-[#781735]/10 bg-[#781735]/10 sm:mx-7 sm:grid-cols-2">
+            {specifications.map(([label, value]) => (
+              <div key={label} className="bg-white px-4 py-3 text-sm text-[#493238]">
+                <dt className="font-semibold text-[#54192a]">{label}</dt>
+                <dd className="mt-1">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          <section className="rounded-2xl border border-[#781735]/10 bg-white p-5" aria-labelledby="product-setup-title">
+            <h2 id="product-setup-title" className="text-xl font-semibold text-[#54192a]">Prise en main</h2>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#493238]">
+              <li>Rechargez la ceinture avec le câble USB-C fourni et une alimentation USB classique 5 V. N’utilisez pas de chargeur rapide.</li>
+              <li>Placez-la autour de la taille, par-dessus un vêtement fin, avec le boîtier sur le ventre ou le bas du dos.</li>
+              <li>Allumez-la et commencez par le niveau de chaleur le plus bas.</li>
+              <li>Activez les vibrations si vous le souhaitez, ou utilisez la chaleur seule.</li>
+            </ol>
+          </section>
+          <section className="rounded-2xl border border-[#781735]/10 bg-white p-5" aria-labelledby="product-precautions-title">
+            <h2 id="product-precautions-title" className="text-xl font-semibold text-[#54192a]">Précautions d’emploi</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#493238]">
+              <li>Commencez au niveau le plus bas et limitez chaque séance à 30 minutes. Arrêtez plus tôt si la chaleur devient inconfortable.</li>
+              <li>Portez la ceinture par-dessus un vêtement fin.</li>
+              <li>Éteignez-la avant de vous endormir et n’utilisez pas la ceinture pendant la recharge.</li>
+              <li>N’utilisez pas l’appareil dans un environnement humide.</li>
+              <li>Utilisez uniquement une alimentation USB classique 5 V.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section className="pb-questions" aria-labelledby="product-faq-title">
+          <h2 id="product-faq-title"><Sparkles />Questions fréquentes</h2>
+          <div className="pb-question-grid">
+            {questions.map(({ question, answer }, index) => (
+              <div key={question}>
+                <button type="button" aria-expanded={openQuestion === index} aria-controls={`answer-${index}`} onClick={() => setOpenQuestion(openQuestion === index ? null : index)}>
+                  <CircleHelp />{question}
+                </button>
+                <p id={`answer-${index}`} hidden={openQuestion !== index}>{answer}</p>
+              </div>
+            ))}
           </div>
         </section>
 

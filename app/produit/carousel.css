@@ -26,8 +26,6 @@
 .pb-gallery .pb-hero-view-3 { aspect-ratio: 3 / 2; }
 .pb-gallery .pb-hero-view-2 { aspect-ratio: 1312 / 1199; }
 .pb-gallery .pb-visual { background-size: contain; background-color: transparent; }
-.pb-gallery .pb-gallery-label { margin: 0 0 12px; }
-.pb-gallery .pb-bestseller { display: inline-flex; padding: 5px 12px; border-radius: 999px; background: #f3e7db; color: #79575d; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
 .pb-gallery .pb-thumbnails button { border: 0; background: transparent; box-shadow: none; }
 .pb-gallery .pb-thumbnails button.is-active { outline: 2px solid #98364b; outline-offset: 3px; }
 

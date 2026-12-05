@@ -144,6 +144,7 @@ body:has(.pbh-home[data-home-reference="active"]) > footer { display:none; }
 .pbh-promo,.pbh-reassurance { display:block; overflow:hidden; padding:0; }
 .pbh-marqueeTrack { display:flex; width:max-content; animation:pbhMarqueeRight 38s linear infinite; will-change:transform; }
 .pbh-marqueeGroup { display:flex; align-items:center; justify-content:space-around; flex:0 0 auto; min-width:100vw; gap:46px; padding-inline:23px; box-sizing:border-box; }
+.pbh-footerTop>div>a.pbh-whatsappLink { display:inline-flex; align-items:center; gap:7px; }
 .pbh-promoGroup { min-height:38px; }
 .pbh-promoItem { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; flex:none; }
 .pbh-reassuranceGroup { padding-block:24px; }
@@ -152,7 +153,7 @@ body:has(.pbh-home[data-home-reference="active"]) > footer { display:none; }
 @media (prefers-reduced-motion: reduce) {
   .shipping-banner .pbh-marqueeTrack { width:100%; animation:none; }
   .shipping-banner .pbh-marqueeGroup { min-width:100%; justify-content:center; }
-  .shipping-banner .pbh-marqueeGroup:not(:first-child), .shipping-banner .pbh-promoItem:not(:first-child) { display:none; }
+  .shipping-banner .pbh-marqueeGroup:not(:first-child), .shipping-banner .pbh-promoItem:nth-child(n+3) { display:none; }
 }
 .pbh-promo:hover .pbh-marqueeTrack,.pbh-reassurance:hover .pbh-marqueeTrack,.pbh-reassurance:focus-within .pbh-marqueeTrack { animation-play-state:paused; }
 @keyframes pbhMarqueeRight { from { transform:translateX(-50%); } to { transform:translateX(0); } }
