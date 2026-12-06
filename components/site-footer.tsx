@@ -1,44 +1,59 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Heart, LockKeyhole } from "lucide-react";
+import { PaymentLogos } from "@/components/payment-logos";
+
+const discoverLinks = [
+  ["/produit", "La ceinture"],
+  ["/comment-ca-marche", "Comment ça fonctionne"],
+  ["/histoire", "Notre histoire"],
+  ["/avis", "Avis clients"],
+];
+const supportLinks = [
+  ["/faq", "FAQ"],
+  ["/contact", "Contact"],
+  ["/suivi", "Suivi de commande"],
+  ["/livraison", "Livraison"],
+  ["/retours", "Retours"],
+];
+const legalLinks = [
+  ["/mentions-legales", "Mentions légales"],
+  ["/conditions-generales", "Conditions générales"],
+  ["/confidentialite", "Confidentialité"],
+  ["/cookies", "Cookies"],
+];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-[#641b3b]/10 bg-[rgba(245,236,233,0.92)] shadow-[inset_0_1px_0_rgba(100,27,59,0.04)]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
-        <div>
-          <div className="flex items-center justify-start">
-            <Image src="/massseur/logovrai.png" alt="Princess Bloom" width={220} height={60} className="h-12 w-auto object-contain" />
-          </div>
-          <p className="mt-4 text-sm leading-7 text-[#493238]/70">
-            Votre douceur, votre liberté.
-          </p>
+    <footer className="pbh-footer font-[family-name:var(--font-sans)]">
+      <div className="pbh-footerTop">
+        <div className="pbh-footerBrand">
+          <Image src="/massseur/logovrai.png" alt="Princess Bloom" width={1928} height={815} sizes="180px" />
+          <p className="leading-[1.85]">Votre douceur, votre liberté.</p>
+          <Heart strokeWidth={1.1} aria-hidden="true" />
         </div>
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-[#493238]">Navigation</h3>
-          <ul className="mt-4 space-y-2 text-sm text-[#493238]/70">
-            <li><Link href="/produit" className="transition hover:text-[#641b3b]">Produit</Link></li>
-            <li><Link href="/comment-ca-marche" className="transition hover:text-[#641b3b]">Comment ça fonctionne</Link></li>
-            <li><Link href="/histoire" className="transition hover:text-[#641b3b]">Notre histoire</Link></li>
-            <li><Link href="/faq" className="transition hover:text-[#641b3b]">FAQ</Link></li>
-          </ul>
+          <h2>Découvrir</h2>
+          {discoverLinks.map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}
         </div>
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-[#493238]">Aide</h3>
-          <ul className="mt-4 space-y-2 text-sm text-[#493238]/70">
-            <li><Link href="/contact" className="transition hover:text-[#641b3b]">Contact</Link></li>
-            <li><Link href="/suivi" className="transition hover:text-[#641b3b]">Suivi de commande</Link></li>
-            <li><Link href="/livraison" className="transition hover:text-[#641b3b]">Livraison</Link></li>
-            <li><Link href="/avis" className="transition hover:text-[#641b3b]">Avis clients</Link></li>
-          </ul>
+          <h2>À votre écoute</h2>
+          {supportLinks.map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}
+          <a href="https://wa.me/33756903853" className="pbh-whatsappLink">
+            <Image src="/brand/whatsapp.svg" alt="" width={16} height={16} />
+            SAV sur WhatsApp
+          </a>
         </div>
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-[#493238]">Légal</h3>
-          <ul className="mt-4 space-y-2 text-sm text-[#493238]/70">
-            <li><Link href="/mentions-legales" className="transition hover:text-[#641b3b]">Mentions légales</Link></li>
-            <li><Link href="/conditions-generales" className="transition hover:text-[#641b3b]">CGV</Link></li>
-            <li><Link href="/confidentialite" className="transition hover:text-[#641b3b]">Confidentialité</Link></li>
-          </ul>
+          <h2>En confiance</h2>
+          {legalLinks.map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}
         </div>
+      </div>
+      <PaymentLogos />
+      <div className="pbh-footerBottom">
+        <span>© Princess Bloom</span>
+        <span><LockKeyhole size={13} aria-hidden="true" />Un moment de confiance, de douceur et de liberté.</span>
+        <a href="#page-top">Retour en haut ↑</a>
       </div>
     </footer>
   );

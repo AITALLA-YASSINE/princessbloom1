@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" className={`${display.variable} ${sans.variable} h-full`}>
       <body className="min-h-screen bg-[#F9F0EC] text-[#493238] antialiased">
         <StoreProvider>
-          <div className="shipping-banner pbh-promo">
+          <div id="page-top" className="shipping-banner pbh-promo">
             <span className="sr-only">Livraison offerte. Service client réactif.</span>
             <div className="pbh-marqueeTrack pbh-promoTrack" aria-hidden="true">
               {[0, 1].map(group => (

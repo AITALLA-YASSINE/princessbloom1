@@ -10,7 +10,6 @@ import { useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, Check, Crown, EyeOff, Flower2, Heart, HeartHandshake, LockKeyhole, Mail, Menu, MessageCircle, Minus, MoveHorizontal, Plus, RotateCcw, ShoppingBag, SlidersHorizontal, ThermometerSun, Timer, Truck, Waves, X, ZoomIn } from "lucide-react";
 import { ProductDemoVideo } from "@/components/product-demo-video";
 import { useStore } from "@/components/store-provider";
-import { PaymentLogos } from "@/components/payment-logos";
 import { product } from "@/lib/site-data";
 import { CHECKOUT_CATALOG } from "@/lib/checkout";
 import { MAX_CART_QUANTITY } from "@/lib/shopify-checkout";
@@ -38,10 +37,6 @@ const s = {
   faqList: "pbh-faqList",
   faqSection: "pbh-faqSection",
   floatingProduct: "pbh-floatingProduct",
-  footer: "pbh-footer",
-  footerBottom: "pbh-footerBottom",
-  footerBrand: "pbh-footerBrand",
-  footerTop: "pbh-footerTop",
   galleryControls: "pbh-galleryControls",
   header: "pbh-header",
   headerInner: "pbh-headerInner",
@@ -134,7 +129,12 @@ const steps = [
   { src: "/photos/lifestyle-reading.webp", icon: Heart, title: "Accordez-vous une pause", text: "Profitez de votre moment de confort, en restant attentive aux sensations de votre corps." },
 ];
 
-// Set src to a real video URL when the corresponding film becomes available.
+const videoClips = [
+  { file: "princess-bloom-clip-1", title: "Vidéo Princess Bloom 1" },
+  { file: "princess-bloom-clip-2", title: "Vidéo Princess Bloom 2" },
+  { file: "princess-bloom-clip-3", title: "Vidéo Princess Bloom 3" },
+];
+
 export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
   const pathname = usePathname();
   const { itemCount, addToCart, cart, openCartDrawer } = useStore();
@@ -211,6 +211,28 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
 
     <section className={`${s.section} ${s.steps}`} aria-labelledby="steps-title"><div className={s.sectionHeading}><span className={s.eyebrow}>Un rituel tout simple</span><h2 id="steps-title">Votre moment de douceur<br />en <em>3 étapes.</em></h2></div><div className={s.stepGrid}>{steps.map(({ src, icon: Icon, title, text }, i) => <article key={title}><div className={s.stepPhoto}><Image src={src} alt={title} fill sizes="(max-width: 650px) 92vw, 30vw" /><span>0{i + 1}</span></div><h3><Icon size={19} />{title}</h3><p>{text}</p></article>)}</div><p className={s.safetyNote}>Commencez par une chaleur douce. Respectez la notice du fabricant et interrompez l’utilisation en cas d’inconfort. <Link href="/comment-ca-marche">Découvrir le fonctionnement <ArrowRight size={14} /></Link></p></section>
 
+    <section className="pbh-videoSection" aria-labelledby="videos-title">
+      <div className={s.section}>
+        <div className={s.sectionHeading}>
+          <h2 id="videos-title">Princess Bloom,<br />en <em>mouvement.</em></h2>
+        </div>
+        <div className="pbh-videoGrid" tabIndex={0} role="group" aria-labelledby="videos-title">
+          {videoClips.map(({ file, title }) => (
+            <div className="pbh-videoCard" key={file}>
+              <video
+                aria-label={title}
+                controls
+                playsInline
+                preload="none"
+                poster={`/videos/${file}.jpg`}
+                src={`/videos/${file}.mp4`}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <div className={s.section}><ProductDemoVideo showProductLink /></div>
 
     <section className={`${s.section} ${s.comparison} pbh-referenceCompareSection`} aria-labelledby="comparison-title"><div className={s.sectionHeading}><h2 id="comparison-title">Pourquoi continuer<br />avec les <em>solutions classiques ?</em></h2><Heart className="pbh-referenceCompareHeart" aria-hidden="true" /></div><ComparisonTable /></section>
@@ -233,16 +255,6 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
         <div><a href={newsletterUrl} className={s.primary}>S’inscrire à la newsletter <ArrowRight size={18} /></a></div>
       </section>
     )}
-
-    <footer className={s.footer}><div className={s.footerTop}><div className={s.footerBrand}><Image src="/massseur/logovrai.png" alt="Princess Bloom" width={1928} height={815} sizes="180px" /><p>Votre douceur, votre liberté.</p><Heart strokeWidth={1.1} /></div><div><h2>Découvrir</h2>{navigation.slice(1, 4).map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}<Link href="/avis">Avis clients</Link></div>
-      <div>
-        <h2>À votre écoute</h2>
-        {[["/faq", "FAQ"], ["/contact", "Contact"], ["/suivi", "Suivi de commande"], ["/livraison", "Livraison"], ["/retours", "Retours"]].map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}
-        <a href="https://wa.me/33756903853" className="pbh-whatsappLink">
-          <Image src="/brand/whatsapp.svg" alt="" width={16} height={16} />
-          SAV sur WhatsApp
-        </a>
-      </div><div><h2>En confiance</h2>{[["/mentions-legales", "Mentions légales"], ["/conditions-generales", "Conditions générales"], ["/confidentialite", "Confidentialité"], ["/cookies", "Cookies"]].map(([href, text]) => <Link key={href} href={href}>{text}</Link>)}</div></div><PaymentLogos /><div className={s.footerBottom}><span>© Princess Bloom</span><span><LockKeyhole size={13} />Un moment de confiance, de douceur et de liberté.</span><a href="#home-title">Retour en haut ↑</a></div></footer>
 
     <dialog ref={zoomRef} className={s.zoomDialog} aria-label="Photo agrandie du produit" onClick={event => { if (event.target === event.currentTarget) zoomRef.current?.close(); }}><div><button type="button" autoFocus onClick={() => zoomRef.current?.close()} aria-label="Fermer la photo agrandie"><X /></button><Image src={gallery[activePhoto].src} alt={gallery[activePhoto].alt} width={1536} height={1536} sizes="90vw" /></div></dialog>
   </main>;
