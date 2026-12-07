@@ -2,13 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ComparisonTable } from "@/components/comparison-table";
 import { CustomerRating } from "@/components/customer-rating";
 import { CustomerReviews } from "@/components/customer-reviews";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, Check, Crown, EyeOff, Flower2, Heart, HeartHandshake, LockKeyhole, Mail, Menu, MessageCircle, Minus, MoveHorizontal, Plus, RotateCcw, ShoppingBag, SlidersHorizontal, ThermometerSun, Timer, Truck, Waves, X, ZoomIn } from "lucide-react";
-import { ProductDemoVideo } from "@/components/product-demo-video";
+import { ArrowDown, ArrowLeft, ArrowRight, Check, Crown, EyeOff, Flower2, Heart, LockKeyhole, Mail, Menu, MessageCircle, Minus, MoveHorizontal, Plus, RotateCcw, ShoppingBag, SlidersHorizontal, ThermometerSun, Truck, Waves, X, ZoomIn } from "lucide-react";
 import { useStore } from "@/components/store-provider";
 import { product } from "@/lib/site-data";
 import { CHECKOUT_CATALOG } from "@/lib/checkout";
@@ -103,12 +101,6 @@ const gallery = [
   { src: "/photos/lifestyle-worn-closeup.webp", alt: "Détail de la ceinture Princess Bloom portée autour du bas-ventre" },
   { src: "/photos/lifestyle-reading.webp", alt: "Ceinture Princess Bloom portée pendant un moment de lecture" },
 ];
-const benefits = [
-  { icon: ThermometerSun, title: "Chaleur personnalisable", detail: "Une chaleur à votre rythme.", technical: product.features.find(x => x.includes("température")) },
-  { icon: Waves, title: "Massage par vibration", detail: "Choisissez la sensation qui vous convient.", technical: product.features.find(x => x.includes("vibration")) },
-  { icon: MoveHorizontal, title: "Sangle ajustable", detail: "Un maintien adapté à votre confort.", technical: product.features.find(x => x.includes("ajustable")) },
-  { icon: Timer, title: "Un moment pour vous", detail: "Une durée adaptée à votre pause.", technical: product.features.find(x => x.includes("Minuteur")) },
-];
 const faq = [
   ["Comment fonctionne la ceinture Princess Bloom ?", "Elle associe une chaleur réglable à des vibrations pour accompagner vos moments de confort. Elle s’utilise sans fil après recharge, conformément à la notice."],
   ["Comment régler la chaleur ?", "Les commandes permettent de choisir parmi 5 niveaux de température. Commencez au niveau le plus doux et suivez la notice pour les températures et les réglages exacts."],
@@ -172,16 +164,14 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
           <div className={s.heartRule} aria-hidden="true"><span /><Heart /><span /></div>
           <p>Découvrez la Ceinture Menstruelle Chauffante pour les règles douloureuses pensée pour vous accompagner sans rien interrompre.</p>
           <Link href="/produit" className={s.primary}>Découvrir ma ceinture <ArrowRight /></Link>
-          <div className="mt-3"><CustomerRating showCommunity /></div>
+          <div className="mt-3"><CustomerRating href="#reviews-title" /></div>
           <Link href="/comment-ca-marche" className={s.heroSecondary}>Comment ça fonctionne ? <ArrowRight size={15} /></Link>
         </div>
         <a href="#rituel" className={s.heroScroll} aria-label="Découvrir le rituel Princess Bloom"><ArrowDown size={15} /><span>Un moment pour vous</span></a>
       </section>
       <div className={s.heroBottom}>
         <div className={s.heroBenefits}>{[{ icon: ThermometerSun, label: <>Chaleur<br />personnalisable</> }, { icon: Flower2, label: <>Massage<br />relaxant</> }, { icon: EyeOff, label: <>Discrétion<br />au quotidien</> }].map(({ icon: Icon, label }, i) => <div key={i}><span className={s.medallion}><Icon strokeWidth={1.25} /></span><p>{label}</p></div>)}</div>
-        <div className={s.neutralProof}><HeartHandshake /><span>Pensée pour votre confort</span><i /><span>À votre rythme, chaque jour</span></div>
         <Link href="/produit" className={s.floatingProduct}><Image src={gallery[0].src} alt="Ceinture Princess Bloom rose" width={180} height={180} sizes="(max-width: 650px) 80px, 130px" /><div><h2>Ceinture Menstruelle Chauffante pour les règles douloureuses</h2><p>Princess Bloom</p><strong>{money(price)}</strong></div><span className={s.productArrow}><span>Découvrir</span><ArrowRight /></span></Link>
-        <p className={s.heroSignature}>Une <em>douceur</em><br />qui prend soin <em>de vous</em> ♡</p>
       </div>
     </div>
 
@@ -205,7 +195,6 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
       <div className={s.productDetails}><span className={s.eyebrow}>Votre confort, tout simplement</span><h2 id="rituel-title">Votre nouveau rituel<br />de <em>douceur.</em></h2><h3>{catalogProduct.name}</h3><p className={s.productDescription}>{product.description}</p><div className={s.priceLine}><strong>{money(price)}</strong><span>Coloris rose</span></div><ul className={s.checkList}>{product.features.map(feature => <li key={feature}><Check size={16} />{feature}</li>)}</ul><div className={s.buyRow}><div className={s.quantity}><button type="button" onClick={() => setQuantity(Math.max(1, chosenQuantity - 1))} disabled={quantity <= 1} aria-label="Diminuer la quantité"><Minus size={16} /></button><output aria-label="Quantité">{chosenQuantity || 0}</output><button type="button" onClick={() => setQuantity(Math.min(availableQuantity, chosenQuantity + 1))} disabled={quantity >= availableQuantity} aria-label="Augmenter la quantité"><Plus size={16} /></button></div><button type="button" className={s.primary} onClick={addProduct} disabled={!chosenQuantity}><ShoppingBag size={19} />{chosenQuantity ? "Ajouter au panier" : "Quantité maximale au panier"}<ArrowRight size={18} /></button></div><p className={s.shippingInfo}><Truck size={18} />Livraison · estimation de 3 à 5 jours ouvrés</p><p className={s.secureInfo}><LockKeyhole size={14} />Paiement sécurisé par la boutique</p><Link href="/produit" className={s.textLink}>Tous les détails du produit <ArrowRight size={16} /></Link></div>
     </section>
 
-    <section className={s.advantages} aria-labelledby="advantages-title"><div className={s.section}><div className={s.sectionHeading}><span className={s.eyebrow}>Les petits détails de votre rituel</span><h2 id="advantages-title">Pensée pour vous. Pour votre confort.<br />Pour votre <em>liberté.</em></h2></div><div className={s.advantageCards}>{benefits.map(({ icon: Icon, title, detail, technical }) => <article key={title}><Icon strokeWidth={1.2} /><h3>{title}</h3><p>{detail}</p>{technical && <span>{technical}</span>}</article>)}</div></div></section>
 
     <section className={`${s.section} ${s.lifestyle}`} aria-labelledby="lifestyle-title"><div className={s.headingRow}><div><span className={s.eyebrow}>La vie continue, tout en douceur</span><h2 id="lifestyle-title">Votre douceur vous<br />accompagne <em>partout.</em></h2></div><p>Un livre, une pause, une journée à vous.<br />Faites une place à votre confort.</p></div><div className={s.lifestyleGrid}>{[{ src: "/photos/lifestyle-reading.webp", alt: "Femme portant la ceinture Princess Bloom en lisant sur un canapé", label: "01 / À la maison", title: "Le temps de ralentir." }, { src: "/photos/home-campaign-cooking-v2.webp", alt: "Ceinture Princess Bloom portée pendant la préparation du petit déjeuner", label: "02 / Un moment de détente", title: "Une pause qui vous ressemble." }, { src: "/photos/lifestyle-desk-three-quarter.webp", alt: "Femme travaillant à son bureau avec sa ceinture Princess Bloom rose", label: "03 / Dans votre quotidien", title: "Votre rythme. Votre liberté." }].map(photo => <figure key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 650px) 92vw, 48vw" /><figcaption><span>{photo.label}</span><h3>{photo.title}</h3></figcaption></figure>)}</div></section>
 
@@ -233,9 +222,7 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
       </div>
     </section>
 
-    <div className={s.section}><ProductDemoVideo showProductLink /></div>
 
-    <section className={`${s.section} ${s.comparison} pbh-referenceCompareSection`} aria-labelledby="comparison-title"><div className={s.sectionHeading}><h2 id="comparison-title">Pourquoi continuer<br />avec les <em>solutions classiques ?</em></h2><Heart className="pbh-referenceCompareHeart" aria-hidden="true" /></div><ComparisonTable /></section>
 
 
     <section className={`${s.section} ${s.story}`} aria-labelledby="story-title"><div className={s.storyPhoto}><Image src="/photos/home-campaign-product-v2.webp" alt="La véritable ceinture Princess Bloom sur un satin rose, entourée de roses délicates" fill sizes="(max-width: 850px) 92vw, 45vw" /></div><div><span className={s.eyebrow}>Notre histoire, votre douceur</span><h2 id="story-title">Princess Bloom,<br />une douceur pensée<br /><em>pour vous.</em></h2><p>Placer le confort féminin au centre. Faire une place aux pauses, même dans les journées bien remplies. C’est l’esprit Princess Bloom.</p><p>Nous privilégions un accessoire pratique, un design agréable et une expérience transparente. De la douceur, de la confiance et la liberté de prendre soin de soi, à son rythme.</p><Link href="/histoire" className={s.secondary}>Découvrir notre histoire <ArrowRight size={17} /></Link></div></section>
@@ -247,7 +234,7 @@ export function ReferenceHome({ newsletterUrl }: { newsletterUrl?: string }) {
       <CustomerReviews />
     </section>
 
-    <section className={s.lastCta} aria-labelledby="last-title"><div className={s.lastPhoto}><Image src="/photos/product-hero-square.webp" alt="Ceinture Princess Bloom rose sur satin avec des fleurs délicates" fill sizes="(max-width: 650px) 100vw, 50vw" /></div><div className={s.lastCopy}><Crown strokeWidth={1} /><span className={s.eyebrow}>Votre prochain moment pour vous</span><h2 id="last-title">Une douceur<br />qui prend soin<br /><em>de vous</em> ♡</h2><p>Accordez-vous un moment de confort, à votre rythme.</p><strong>{money(price)}</strong><Link href="/produit" className={s.primary}>Je découvre ma ceinture <ArrowRight /></Link><small><LockKeyhole size={13} />Paiement sécurisé<span>·</span>Livraison offerte</small></div></section>
+    <section className={s.lastCta} aria-labelledby="last-title"><div className={s.lastPhoto}><Image src="/photos/product-hero-square.webp" alt="Ceinture Princess Bloom rose sur satin avec des fleurs délicates" fill sizes="(max-width: 650px) 100vw, 50vw" /></div><div className={s.lastCopy}><Crown strokeWidth={1} /><h2 id="last-title">Une douceur<br />qui prend soin<br /><em>de vous</em> ♡</h2><p>Accordez-vous un moment de confort, à votre rythme.</p><strong>{money(price)}</strong><Link href="/produit" className={s.primary}>Je découvre ma ceinture <ArrowRight /></Link><small><LockKeyhole size={13} />Paiement sécurisé<span>·</span>Livraison offerte</small></div></section>
 
     {newsletterUrl && (
       <section className={s.section + " " + s.newsletter} aria-labelledby="newsletter-title">

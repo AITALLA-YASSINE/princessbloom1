@@ -25,21 +25,6 @@ export default function StoryPage() {
           </div>
         ))}
       </div>
-
-      <div className="mt-16 grid gap-8 lg:grid-cols-2">
-        <div className="rounded-[2rem] bg-[#f5ece9] p-8">
-          <h2 className="text-2xl text-[#493238]">Mission</h2>
-          <p className="mt-4 text-sm leading-7 text-[#493238]/75">
-            Princess Bloom accompagne les femmes avec un produit pensé pour offrir une sensation de confort immédiat, un moment de pause et une solution discrète dans le quotidien.
-          </p>
-        </div>
-        <div className="rounded-[2rem] bg-[#f5ece9] p-8">
-          <h2 className="text-2xl text-[#493238]">Philosophie</h2>
-          <p className="mt-4 text-sm leading-7 text-[#493238]/75">
-            Nous privilégions l’élégance, la simplicité et l’accessibilité premium, sans sur-promettre ni faire de fausses promesses médicales.
-          </p>
-        </div>
-      </div>
     </main>
   );
 }

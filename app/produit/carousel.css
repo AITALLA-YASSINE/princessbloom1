@@ -29,9 +29,8 @@
 .pb-gallery .pb-thumbnails button { border: 0; background: transparent; box-shadow: none; }
 .pb-gallery .pb-thumbnails button.is-active { outline: 2px solid #98364b; outline-offset: 3px; }
 
-.pb-review-track { display: flex; width: max-content; animation: pbCarouselLoop 150s linear infinite; }
-.pb-review-group { display: flex; flex: none; width: max-content; }
-.pb-review-item { flex: none; width: clamp(230px, 72vw, 310px); padding-inline-end: 12px; }
+.pb-review-track { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.pb-review-item { flex: 0 0 min(82%, 310px); scroll-snap-align: start; }
 @keyframes pbCarouselLoop {
   to { transform: translateX(-50%); }
 }
@@ -45,9 +44,17 @@
   .pb-photo-group[aria-hidden="true"] { display: none; }
   .pb-photo-slide { width: auto; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .pb-review-track { display: block; width: 100%; animation: none; }
-  .pb-review-group { display: grid; width: 100%; gap: 12px; }
-  .pb-review-group[aria-hidden="true"], .pb-review-item[aria-hidden="true"] { display: none; }
-  .pb-review-item { width: auto; padding-inline-end: 0; }
+.pb-product-copy {
+  max-block-size: 10rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.pb-product-copy-details {
+  max-block-size: min(36rem, 65dvh);
+}
+
+.pb-product-copy:focus-visible {
+  outline: 2px solid #98364b;
+  outline-offset: -2px;
 }
